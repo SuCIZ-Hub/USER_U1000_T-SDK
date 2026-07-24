@@ -1,0 +1,104 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=gb2013" />
+<title>无标题文档</title>
+	<link href='styles.css' rel='stylesheet'>
+	<script src="./jquery/jquery-1.7.1.js"></script>	
+	<script src="./js/lyfweb.js" ></script>
+	<script type="text/javascript" >
+	$(function() {
+		$("#timepicker").datetimepicker();
+	});
+	</script>
+</head>
+	<body>
+		<div id="div_set" style="float: left; width: 198px; border: 1px solid gray; height: 350px;">
+            基本属性：
+            <br/>
+            sn:<input type="text" value="0" id="set_sn" size=16 maxlength=16 />
+            <br />
+			password:<input type="text" value="abcdefgh" id="set_password" size=8 maxlength=8/>
+            <br />
+			mini:<input type="text" value="0" id="set_mini" size=2 maxlength=4 />
+            <br />
+			key1:<input type="text" value="12345" id="set_key1" size=5 maxlength=5/>
+            <br />
+			key2:<input type="text" value="12345" id="set_key2" size=5 maxlength=5/>
+            <br />
+			key3:<input type="text" value="12345" id="set_key3" size=5 maxlength=5/>
+            <br />
+			key4:<input type="text" value="12345" id="set_key4" size=5 maxlength=5/>
+            <br />
+			<input type="button" id="button_init" value="初始化" />
+			<input type="button" id="button_uninit" value="终止" />
+            <br />
+			<input type="button" id="button_getsn" value="获取SN" />
+            <br />
+            <br />
+			<div id="div_Status">
+                <span id="status"></span>
+            </div>
+		</div>
+
+		<div id="div_test" style="float: left;border: 1px solid gray; width: 385px; margin-left: 10px;height: 350px;">
+			自动产生随机数:<input type="checkbox" id="test_chk_rand" checked=true />
+            <br />
+			rand:<input type="text" id="test_rand" />
+            <br />
+			shiedpc:<input type="text" id="test_shield" readonly />
+            <br />
+            lock32_function:<input type="text" id="test_Lock" readonly />
+            <input type="button" id="button_test_Lock" value="测试" />
+            <div id="div_readwrite" style="width: 385px; margin-left: 0px; height: 189px; margin-top: 25px; float: left;">
+                <div id="div_rw_read">
+                    写入地址:<input type="text" id="rw_read_addr" value="1" maxlength="4" size="4" /><br />
+                    待写数值:  <input type="text" id="rw_write_num" value="12345678" maxlength="16" size="8" /><br />
+                    待写字符:<input type="text" id="rw_write_str" value="测试字符" maxlength="8" size="8" /><br />
+                    <input type="button" id="button_write_num" value="写数值" />&nbsp&nbsp&nbsp&nbsp
+                    <input type="button" id="button_write_str" value="写字符" /><br />
+                    <br />
+                    读取地址:<input type="text" id="rw_write_addr" value="1" maxlength="4" size="4" />&nbsp&nbsp&nbsp&nbsp
+                    <input type="button" id="button_read_num" value="读数值" style="width: 55px;"/>
+                    <input type="button" id="button_read_str" value="读字符" /><br /><br />
+                    字符串:<input type="text" id="rw_write_strs" value="一串测试字符" />&nbsp&nbsp
+                    读写长度：<input type="text" id="rw_read_len" value="99" maxlength="4" size="4" /><br />&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
+                    <input type="button" id="button_write_strs" value="写一串字符" />
+                    <input type="button" id="button_read_strs" value="读一串字符" />
+                </div>
+            </div>
+        </div>
+
+
+
+        <div id="div_setLock" style="border: 1px solid gray; margin-left: 609px; width: 385px;height: 350px;">
+            <div id="div_ModifyPsd">
+                输入旧密码：<input type="text" id="Mod_old_psd" size="8" maxlength="8" />
+                <br />
+                输入新密码：<input type="text" id="Mod_new_psd" size="8" maxlength="8" />
+                <br />
+                确认新密码：<input type="text" id="Mod_confirm_psd" size="8" maxlength="8" />
+                <input type="button" id="button_modfy_psd" value="修改密码" />
+            </div>
+			<br />
+            <div id="div_Time">
+                <input type="text" id="time_read" size="20" readonly />
+                <input type="button" id="button_read_time" value="读取时间" />
+                <input type="button" id="button_reset_time" value="重置时间" />
+            </div>
+			<br />
+            <div id="div_SetLed">
+                LedOn<input type="text" id="setled_led_on" size="2" maxlength="8" value="500" />
+                LedTime<input type="text" id="setled_led_time" size="2" maxlength="8" value="5000" />
+                <input type="checkbox" id="setled_chk_flag" checked="false" />Flag &nbsp&nbsp
+                <input type="button" id="button_set_led" value="set led" />
+            </div>
+			<br />	<br />
+            <div id="div_SetLimit" style="border: 1px solid gray; margin-left: 5px; width: 375px;height: 120px;">
+                动态密码：<input type="text" id="ActivePsw" size="30" maxlength="32" value="12345678987654321" />
+                <input type="button" id="button_set_Limit" value="设置或解除" />&nbsp&nbsp
+                <input type="button" id="button_query_Limit" value="查询限制" />&nbsp&nbsp
+                <input type="button" id="button_test_limit" value="次数递减" /><br /><br />
+                <span style="font-size: small;">注：动态密码设置限时限次功能只在U1000升级版本（U1000_K2）上支持</span>  
+            </div>
+        </div>

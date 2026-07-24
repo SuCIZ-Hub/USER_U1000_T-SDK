@@ -1,0 +1,41 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+查询剩余函数：BOOL SetLock(unsigned long uFunction,
+			   unsigned long *puParam,
+			   unsigned long uParam,
+			   char *pszParam,
+			   char *pszPsd,
+			   unsigned long uSerial,
+			   unsigned long uMini);
+*** 功能号:uFunction = 0 时：函数返回时钟锁剩余的使用次数/时间
+*** uFun	：= 0
+*** puParam	：返回剩余次数/分钟
+*** uParam	：忽略
+*** pszParam：忽略
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值；如果pszPsd是管理密码，该值忽略。
+
+*********************************************************************
+VB声明及代码示例
+*********************************************************************
+    Declare Function SetLock Lib "cdll8.dll" (ByVal uFunction As Long, ByRef puParam As Long,  
+    ByVal uParam As Long, ByVal pszParam As String, ByVal pszPsd       
+    As String, ByVal uSerial As Long, ByVal Umini As Long) As Boolean
+************************************************
+    Dim pwd As String, mini As Long, retval As Long, ret As Boolean
+    
+    Text30.Text = ""
+    DisStr = "查询剩余"
+
+    pwd = Text13.Text
+    mini = CInt(Text25.Text)
+    SerialOk = CLng(Text9.Text)
+    ret = SetLock(0, retval, 0, "", pwd, SerialOk, mini)
+    If ret Then
+        DisStr = DisStr + vbNewLine + "在本期限内剩余时间：" + CStr(retval) + "分/次"
+    Else
+        DisStr = DisStr + vbNewLine + "错误编码：" + CStr(LYFGetLastErr())
+    End If
+    Text30.Text = DisStr

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Form version="1.3" maxVersion="1.5" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
+  <Properties>
+    <Property name="defaultCloseOperation" type="int" value="3"/>
+  </Properties>
+  <SyntheticProperties>
+    <SyntheticProperty name="formSizePolicy" type="int" value="1"/>
+  </SyntheticProperties>
+  <AuxValues>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/>
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
+  </AuxValues>
+
+  <Layout>
+    <DimensionLayout dim="0">
+      <Group type="103" groupAlignment="0" attributes="0">
+          <Component id="jScrollPane1" min="-2" pref="488" max="-2" attributes="0"/>
+      </Group>
+    </DimensionLayout>
+    <DimensionLayout dim="1">
+      <Group type="103" groupAlignment="0" attributes="0">
+          <Component id="jScrollPane1" min="-2" pref="341" max="-2" attributes="0"/>
+      </Group>
+    </DimensionLayout>
+  </Layout>
+  <SubComponents>
+    <Container class="javax.swing.JScrollPane" name="jScrollPane1">
+      <AuxValues>
+        <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+      </AuxValues>
+
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+      <SubComponents>
+        <Component class="javax.swing.JTextArea" name="jTextArea1">
+          <Properties>
+            <Property name="columns" type="int" value="20"/>
+            <Property name="lineWrap" type="boolean" value="true"/>
+            <Property name="rows" type="int" value="5"/>
+            <Property name="text" type="java.lang.String" value="public native boolean ReadLock(long uAddr,byte[] pBuffer,String pszPsd,long uSerial,long uMini);&#xa;&#x529f;&#x80fd;&#x8bf4;&#x660e;&#xff1a;&#x4ece;&#x65f6;&#x949f;&#x9501;&#x7684;&#x5b58;&#x50a8;&#x5668;&#x4e2d;&#x8bfb;&#x51fa;&#x6570;&#x636e;&#xff0c;&#x8be5;&#x51fd;&#x6570;&#x8bfb;&#x53d6;&#x4ece;&#x6307;&#x5b9a;&#x5730;&#x5740;&#x5f00;&#x59cb;&#x7684;4&#x5b57;&#x8282;&#xa;         &#x6570;&#x636e;&#x3002;&#xa;&#x53c2;&#x6570;&#x8bf4;&#x660e;&#xff1a;&#xa;&#x9;uAddr&#x9;&#xff1a;&#x8981;&#x8bfb;&#x53d6;&#x7684;&#x8d77;&#x59cb;&#x5730;&#x5740;&#xff0c;&#x5fc5;&#x987b;&#x4e3a;&#x4ece;1&#x5f00;&#x59cb;&#x5230;1792&#xa;&#x9;Buffer&#x9;&#xff1a;&#x8981;&#x8bfb;&#x53d6;&#x7684;&#x7f13;&#x51b2;&#x533a;&#x6307;&#x9488;&#x3002;&#xa;&#x9;pszPsd&#x9;&#xff1a;&#x7ba1;&#x7406;&#x5bc6;&#x7801;&#x6216;&#x52a8;&#x6001;&#x5bc6;&#x7801;&#x6216;&#x8bfb;&#x5199;&#x5bc6;&#x7801;&#xff0c;&#x5f53;&#x5176;&#x503c;&#x4e3a;&#x52a8;&#x6001;&#x5bc6;&#x7801; &#x65f6;&#xff0c;uMini&#x662f;&#x4e0e;&#x4e4b;&#x5bf9;&#x5e94;&#x7684;&#x4e00;&#x4e2a;&#x503c;&#x3002;&#x5efa;&#x8bae;&#x7a0b;&#x5e8f;&#x4e2d;&#x5c3d;&#x91cf;&#x4e0d;&#x8981;&#x51fa;&#xa;                  &#x73b0;&#x7ba1;&#x7406;&#x5bc6;&#x7801;&#xff0c;&#x7531;&#x8bfb;&#x5199;&#x5bc6;&#x7801;&#x4ee3;&#x66ff;&#x3002;&#xa;&#x9;uSerial&#x9;&#xff1a;&#x65f6;&#x949f;&#x9501;&#x7684;&#x5e8f;&#x5217;&#x53f7;&#xff0c;&#x6807;&#x793a;&#x4e00;&#x4e2a;&#x7279;&#x5b9a;&#x7684;&#x65f6;&#x949f;&#x9501;&#xff1b;&#x5982;&#x679c;&#x4e3a;0&#xff0c;&#x5219;&#xa;                  &#x8868;&#x793a;&#x8fde;&#x63a5;&#x5230;&#x672c;&#x673a;&#x7684;&#x7b2c;&#x4e00;&#x4e2a;&#x7c7b;&#x4f3c;&#x65f6;&#x949f;&#x9501;&#x7684;&#x8bbe;&#x5907;&#x3002;&#xa;&#x9;uMini&#x9;&#xff1a;&#x52a8;&#x6001;&#x5bc6;&#x7801;&#x7684;Mini&#x503c;&#xff0c;&#x5982;&#x679c;pszPsd&#x662f;&#x7ba1;&#x7406;&#x5bc6;&#x7801;&#xff0c;&#x8be5;&#x503c;&#x53ef;&#x4e3a;&#xa;&#x9;&#x9;  &#x4efb;&#x610f;&#x503c;&#x3002;&#xa;&#x8fd4;&#x56de;&#x503c;&#xff1a;&#xa;&#x9;&#x8be5;&#x51fd;&#x6570;&#x7684;&#x8fd4;&#x56de;&#x503c;&#x5982;&#x679c;&#x4e3a;true&#x5219;&#x51fd;&#x6570;&#x6210;&#x529f;&#x6267;&#x884c;&#xff0c;&#x5982;&#x679c;&#x4e3a;false&#xff0c;&#x5219;&#x53c2;&#x8003;&#xa;&#x9519;&#x8bef;&#x53f7;&#x5217;&#x8868;&#x3002;LYFGetLastError()&#x8fd4;&#x56de;&#x9519;&#x8bef;&#x53f7;&#x3002;&#xa;&#x8c03;&#x7528;&#x793a;&#x4f8b;&#xff1a;&#xa;&#x9;&#x9;byte[] bb=new byte[4];&#xa;&#x9;&#x9;dll.ReadLock(2, bb,&quot;abcdefgh&quot;, 0, 3);&#xa;&#x9;&#x9;String readdata=new String(bb);"/>
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
+  </SubComponents>
+</Form>

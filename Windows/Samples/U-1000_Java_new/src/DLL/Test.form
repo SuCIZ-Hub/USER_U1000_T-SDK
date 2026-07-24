@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Form version="1.3" maxVersion="1.5" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
+  <Properties>
+    <Property name="defaultCloseOperation" type="int" value="3"/>
+  </Properties>
+  <SyntheticProperties>
+    <SyntheticProperty name="formSizePolicy" type="int" value="1"/>
+  </SyntheticProperties>
+  <AuxValues>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/>
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
+  </AuxValues>
+
+  <Layout>
+    <DimensionLayout dim="0">
+      <Group type="103" groupAlignment="0" attributes="0">
+          <Component id="jScrollPane1" min="-2" pref="525" max="-2" attributes="0"/>
+      </Group>
+    </DimensionLayout>
+    <DimensionLayout dim="1">
+      <Group type="103" groupAlignment="0" attributes="0">
+          <Component id="jScrollPane1" min="-2" pref="408" max="-2" attributes="0"/>
+      </Group>
+    </DimensionLayout>
+  </Layout>
+  <SubComponents>
+    <Container class="javax.swing.JScrollPane" name="jScrollPane1">
+      <AuxValues>
+        <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+      </AuxValues>
+
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+      <SubComponents>
+        <Component class="javax.swing.JTextArea" name="jTextArea1">
+          <Properties>
+            <Property name="columns" type="int" value="20"/>
+            <Property name="editable" type="boolean" value="false"/>
+            <Property name="rows" type="int" value="5"/>
+            <Property name="text" type="java.lang.String" value="//&#x4ea7;&#x751f;&#x4e00;&#x7ec4;&#x968f;&#x673a;&#x6570;&#xa;long x = (long) (2147483647 * Math.random());&#xa;&#xa;/**&#xa;  *&#x53d6;&#x5f97;&#x786c;&#x4ef6;&#x8fd4;&#x56de;&#x503c;&#x51fd;&#x6570;Lock32_Function(x, lock, 0)&#xa;  *&#x51fd;&#x6570;&#x53c2;&#x6570;&#xff1a;long&#x578b;&#xff0c;&#x901a;&#x5e38;&#x7528;&#x968f;&#x673a;&#x6570;&#x4f5c;&#x4e3a;&#x53c2;&#x6570;&#x6765;&#x4fdd;&#x8bc1;&#x6bcf;&#x6b21;&#x8fd4;&#x56de;&#x503c;&#x4e0d;&#x540c;&#xff0c;&#x589e;&#x5f3a;&#xa;&#x5b89;&#x5168;&#x6027;&#xa;  *&#x8fd4;&#x56de;&#x503c;:&#x7b49;&#x4e8e;4&#x8868;&#x793a;&#x6ca1;&#x6709;&#x627e;&#x5230;&#x52a0;&#x5bc6;&#x9501;&#x786c;&#x4ef6;&#xa;*/&#xa;long lock32 = dog.Lock32_Function(x,lock,0);&#xa;&#xa;/**&#xa;  *&#x53d6;&#x5f97;&#x7a0b;&#x5e8f;&#x9a8c;&#x8bc1;&#x7b97;&#x6cd5;&#x8fd4;&#x56de;&#x503c;&#x6570;shieldpc(long,long,long,long,long)long&#xa;  *&#x51fd;&#x6570;&#x53c2;&#x6570;&#xff1a;&#x540c;Lock32_Function(long)&#x7684;&#x53c2;&#x6570;&#x4e00;&#x81f4;&#xff0c;&#x540e;&#x56db;&#x7ec4;&#x53c2;&#x6570;&#x4e3a;&#x52a0;&#x5bc6;&#x9501;&#x7684;key&#x503c;&#xa;*/&#xa;long shiel = dog.shieldpc(x,12345,12345,12345,12345);&#xa;if (shiel == lock32) {&#xa;&#x9;//&#x52a0;&#x5bc6;&#x9501;&#x9a8c;&#x8bc1;&#x6210;&#x529f;&#xa;} else {&#xa;&#x9;//&#x52a0;&#x5bc6;&#x9501;&#x9a8c;&#x8bc1;&#x5931;&#x8d25;&#xa;}"/>
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
+  </SubComponents>
+</Form>

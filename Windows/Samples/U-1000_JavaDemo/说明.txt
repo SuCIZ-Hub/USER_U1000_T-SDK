@@ -1,0 +1,14 @@
+这个demo是一个命令行形式的java简单测试程序
+
+1、windows下测试，可以直接运行run_on_win.bat。运行时注意目录下的UT8K_JavaDll.dll和cdll8.dll必须和jdk环境对应，jdk是32位的这两个库就要用32位的，jdk是64位的这两个库就要用64位的。
+
+2、在linux下测试时，可以直接运行run_on_linux.sh。运行时注意UT8K_JavaDll.so和libtdog.so两个对应的linux库（在linux的demo目录下存放有这两个库文件）应放在java设置lib路径下面，同时必须和jdk环境对应，jdk是32位的这两个库就要用32位的，jdk是64位的这两个库就要用64位的。（DLL目录下是calss文件：UT_DLL.class）
+
+
+lib/win32:
+    UT_DLL.java java接口,与linux下的差别是多了三个函数，	GetMacAddr，GetHDSerial，GetVolumNumber
+    UT8K_JavaDll.dll    需要放在java.library.path目录下，运行时依赖cdll8.dll
+lib/linux
+    UT_DLL.java java接口
+    libUT8K_JavaDll.so    需要放在java.library.path目录下，运行时依赖libtdog.so
+    

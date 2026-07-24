@@ -1,0 +1,13 @@
+加密锁插在sever端，在server端本地校验加密锁示例
+
+1、cdll8.dll是加密锁的驱动
+
+2、UT8k_javaDll.dll是java本地库
+
+3、测试时，把cdll8.dll和UT8k_JavaDll.dll放到系统目录或jdk的jre\bin目录 或者libraryPath.jsp显示的目录下，对应本机jdk决定使用32或64位的库。
+
+4、WEB-INF\java\Tdog.java是ShieldPC的Java实现
+
+5、WEB-INF\java\UT_DLL.java是java下调用加密锁的类。这两个类调用时可用本机java环境重新编译一遍。
+
+6、测试前请重启tomca

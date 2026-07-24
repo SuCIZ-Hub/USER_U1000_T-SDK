@@ -1,0 +1,59 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+LYFEXP BOOL CALLAPI SetLedTime(In unsigned short Led_on , 
+		In unsigned short Led_Time, 
+		In unsigned char flag, 
+		In const char* password, 
+		In unsigned long uSerial,
+		In unsigned long uMini);
+/************************************************************************/
+/* Led_On,设置一个Led的亮灭周期中，Led灯点亮的时间，单位为50ms
+/* Led_Time, 设置一个Led灯的亮灭周期，单位为50ms
+/* 说明：Led_On不能大于Led_Time,否则会返回参数错误
+/* Led_On可以等于Led_Time,此时，灯常亮
+/* flag为0时，忽略密码，此时password参数必须为空，
+/*            函数调用成功会临时改变Led的亮灭周期
+/* flag为1时，会验证密码
+/*            若密码错误，会设置失败
+/*			  若密码验证完成，会永久改变Led灯的亮灭周期
+/************************************************************************/
+
+*********************************************************************
+PB声明及代码示例
+*********************************************************************
+       	Function integer SetLedTime(integer LedOn,integer LedTime,integer flag,string pwd,unsignedlong 	Serial,unsignedlong mini) library "cdll8.dll" alias for "SetLedTime;Ansi"
+************************************************
+	integer ret
+	unsignedlong Serial,mini,param
+	string strPass
+	integer LedOn,LedTime
+
+	if cbx_2.checked then
+		string FileName = ".//hlp//setlockled.txt"
+		OpenWithParm(testhlp, FileName)
+		return
+	end if
+
+	lb_display.reset()
+	lb_display.additem("Led管理")
+
+	LedOn = long(sle_5.text)	
+	LedTime = long(sle_6.text)
+	strPass = sle_pass.text
+	Serial=long(sle_Serial.text)
+	mini=long(sle_mini.text)
+
+	if cbx_3.checked then
+		ret = SetLedTime(LedOn,LedTime,1,strPass,Serial,mini)
+	else
+    		SetNull(strPass) //strPass值为NULL
+		ret = SetLedTime(LedOn,LedTime,0,strPass,Serial,mini)
+	end if
+
+	if ret = 1 then
+		lb_display.additem("设置Led成功")
+	else
+		lb_display.additem("设置Led失败")
+	end if
+

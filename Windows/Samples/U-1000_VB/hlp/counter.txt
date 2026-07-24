@@ -1,0 +1,54 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+获取时钟锁还要多少次到期函数:BOOL Counter(In char *pszPsd,
+					In unsigned long uSerial,
+					In unsigned long uMini,
+					In unsigned long uSign,
+					Out unsigned long *uCount);
+*** 功能说明：获取时钟锁还要多少次到期。
+***
+*** 参数说明：
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值，如果pszPsd是管理密码，该值可为任意值。
+*** uSign	：到期时是否弹出窗口提示，为弹出，为不弹。
+***	uCount	：出参，用来获取时钟锁还有多少次到期。
+***
+*** 返回值：
+*** 该函数的返回值如果为非0则函数成功执行
+
+*********************************************************************
+VB声明及代码示例
+*********************************************************************
+    Declare Function Counter Lib "cdll8.dll" (ByVal pszPsd As String, ByVal uSerial As Long, ByVal Umini As Long, ByVal uSign As Long, ByRef uCount As Long)      As Boolean
+
+************************************************
+    Dim randnum As Long, randLock32 As Long, randShield As Long, key1 As Long, key2 As Long, key3 As Long, key4 As Long, mini As Long, pwd As String
+    Dim tag As Long, retval As Boolean, str As String, uCount As Long
+    
+    Text30.Text = ""
+    DisStr = "使用限时限次功能"
+    key1 = CLng(Text4.Text)
+    key2 = CLng(Text5.Text)
+    key3 = CLng(Text6.Text)
+    key4 = CLng(Text11.Text)
+    SerialOk = CLng(Text9.Text)
+    'SerialOK = 0
+    mini = CLng(Text14.Text)
+    pwd = Text13.Text
+    If Check1.Value = 1 Then
+    tag = 1
+    Else
+    tag = 0
+    End If
+    retval = Counter(pwd, SerialOk, mini, tag, uCount)
+
+     If retval Then
+       DisStr = DisStr + vbNewLine + "剩余期限：" + CStr(uCount)
+       
+    Else
+       str = "错误码：" + CStr(LYFGetLastErr())
+       DisStr = DisStr + vbNewLine + str
+    End If
+    Text30.Text = DisStr

@@ -1,0 +1,94 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+查询剩余函数：BOOL SetLock(unsigned long uFunction,
+			   unsigned long *puParam,
+			   unsigned long uParam,
+			   char *pszParam,
+			   char *pszPsd,
+			   unsigned long uSerial,
+			   unsigned long uMini);
+*** 功能号:uFunction = 0 时：函数返回时钟锁剩余的使用次数/时间
+*** uFun	：= 0
+*** puParam	：返回剩余次数/分钟
+*** uParam	：忽略
+*** pszParam：忽略
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值；如果pszPsd是管理密码，该值忽略。
+
+*********************************************************************
+VC声明及代码示例(详见lock.h)
+*********************************************************************
+#define LYFEXP	__declspec(dllimport)
+
+#define In			 	// 输入参数
+#define Out			 	// 输出参数
+
+#define CALLAPI __stdcall
+
+LYFEXP  BOOL CALLAPI SetLock(In unsigned long uFunction,
+			In Out unsigned long *puParam,
+			In unsigned long uParam,
+			In char *pszParam,
+			In char *pszPsd,
+			In unsigned long uSerial,
+			In unsigned long uMini);
+************************************************
+	unsigned long tmp;
+	unsigned long type;
+	int retVal = FALSE;
+	char tempchar[20] = {0};
+	CString tempStr;
+
+	if (!SetLock(6, &type, 0, "", (LPTSTR)(LPCTSTR)m_strPwd,m_nSerial,m_mini))		// 获取期限类型
+	{
+		tempStr.Format(" 错误编码：0x%0x", LYFGetLastErr());
+		m_strDisplay = "查询剩余\r\n" + tempStr+ "\r\n";
+
+		UpdateData(false);
+
+		CWnd *p=this->GetSafeOwner();
+		p->SendMessage(WM_MY_MESSAGE,0,0);
+
+		return;
+	}
+	int m_nCounter = type;
+
+	retVal = SetLock(0, &tmp, 0, "", (LPTSTR)(LPCTSTR)m_strPwd, m_nSerial, m_mini);
+	
+	if(((long)tmp)==-1)
+		_itoa(tmp,tempchar,10);
+	else
+	//_itoa(tmp, tempchar, 10);
+	_ultoa(tmp,tempchar,10);
+
+	if(retVal)
+	{
+		
+		if(m_nCounter == LIMIT_TYPE_LENGTH)
+		{
+			tempStr = "在本期限内剩余时间";
+			tempStr += tempchar;
+			tempStr += "分钟";
+		}
+		else if(m_nCounter == LIMIT_TYPE_COUNT)
+		{
+			tempStr = "在本期限内剩余次数为";
+			tempStr += tempchar;
+			tempStr += "次";
+		}
+		else if(m_nCounter == LIMIT_TYPE_QUANTUM)
+		{
+			tempStr = "在本期限内剩时间";
+			tempStr += tempchar;
+			tempStr += "分";
+		}else
+			tempStr="没有进行限时限次选择！";
+	}
+	else
+	{
+		tempStr.Format(" 错误编码：0x%0x", LYFGetLastErr());
+		tempStr = tempStr + tempchar;
+	}
+	m_strDisplay = "查询剩余\r\n" + tempStr+ "\r\n";

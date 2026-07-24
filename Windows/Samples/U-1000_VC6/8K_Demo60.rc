@@ -1,0 +1,394 @@
+//Microsoft Developer Studio generated resource script.
+//
+#include "resource.h"
+
+// Generated Help ID header file
+#define APSTUDIO_HIDDEN_SYMBOLS
+#include "resource.hm"
+#undef APSTUDIO_HIDDEN_SYMBOLS
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// Chinese (P.R.C.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_CHS)
+#ifdef _WIN32
+LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED
+#pragma code_page(936)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#define _AFX_NO_SPLITTER_RESOURCES\r\n"
+    "#define _AFX_NO_OLE_RESOURCES\r\n"
+    "#define _AFX_NO_TRACKER_RESOURCES\r\n"
+    "#define _AFX_NO_PROPERTY_RESOURCES\r\n"
+    "\r\n"
+    "#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_CHS)\r\n"
+    "#ifdef _WIN32\r\n"
+    "LANGUAGE 4, 2\r\n"
+    "#pragma code_page(936)\r\n"
+    "#endif //_WIN32\r\n"
+    "#include ""res\\8K_Demo60.rc2""  // non-Microsoft Visual C++ edited resources\r\n"
+    "#include ""l.chs\\afxres.rc""          // Standard components\r\n"
+    "#endif\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDR_MAINFRAME           ICON    DISCARDABLE     "res\\8K_Demo60.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_ABOUTBOX DIALOG DISCARDABLE  0, 0, 235, 55
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "关于 8K_Demo60"
+FONT 9, "宋体"
+BEGIN
+    ICON            IDR_MAINFRAME,IDC_STATIC,11,17,20,20
+    LTEXT           "8K_Demo60 1.0 版",IDC_STATIC,40,10,119,8,SS_NOPREFIX
+    LTEXT           "版权所有 (C) 2010",IDC_STATIC,40,25,119,8
+    DEFPUSHBUTTON   "确定",IDOK,178,7,50,14,WS_GROUP
+END
+
+IDD_MY8K_DEMO60_DIALOG DIALOGEX 0, 0, 424, 272
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+EXSTYLE WS_EX_APPWINDOW
+CAPTION "8K_Demo60"
+FONT 9, "宋体", 0, 0, 0x1
+BEGIN
+    CONTROL         "Tab1",IDC_TAB_SUBFRAME,"SysTabControl32",0x0,117,7,300,
+                    181
+    CONTROL         "",IDC_STATIC,"Static",SS_BLACKFRAME,108,7,1,258,
+                    WS_EX_STATICEDGE
+    EDITTEXT        IDC_EDIT_SERIAL,53,37,45,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_MINI,53,56,45,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_PSD,53,75,45,14,ES_AUTOHSCROLL
+    PUSHBUTTON      "读取序列号",IDC_BUTTON_GET_SERIAL,13,15,86,14,0,0,
+                    HIDC_BUTTON_GET_SERIAL
+    LTEXT           "Mini:",IDC_STATIC,15,59,21,8
+    LTEXT           "密码:",IDC_STATIC,15,79,21,8
+    EDITTEXT        IDC_EDIT_DISPLAY,118,204,299,61,ES_MULTILINE | 
+                    ES_READONLY | WS_VSCROLL
+    LTEXT           "序列号:",IDC_STATIC,15,39,29,8
+    CONTROL         "开启教程",IDC_CHECK1,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,32,103,48,10
+END
+
+IDD_FORMVIEW_TEST DIALOG DISCARDABLE  0, 0, 269, 142
+STYLE WS_CHILD
+FONT 9, "宋体"
+BEGIN
+    EDITTEXT        IDC_EDIT_RAND,94,42,47,14,ES_AUTOHSCROLL | ES_READONLY
+    EDITTEXT        IDC_EDIT_SPC,94,60,47,14,ES_AUTOHSCROLL | ES_READONLY
+    EDITTEXT        IDC_EDIT_LF32,94,79,47,14,ES_AUTOHSCROLL | ES_READONLY
+    EDITTEXT        IDC_EDIT_RET,60,107,83,14,ES_AUTOHSCROLL | ES_READONLY
+    EDITTEXT        IDC_EDIT_KEY1,34,8,31,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_KEY2,98,8,31,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_KEY3,164,7,31,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_KEY4,227,7,31,14,ES_AUTOHSCROLL
+    PUSHBUTTON      "测试",IDC_BUTTON_TEST,208,107,50,14
+    LTEXT           "随机数:",IDC_STATIC,55,44,29,8
+    LTEXT           "ShieldPC返回:",IDC_STATIC,31,62,53,8
+    LTEXT           "LockFunction32返回:",IDC_STATIC,7,82,77,8
+    LTEXT           "执行结果:",IDC_STATIC,7,111,37,8
+    LTEXT           "Key1:",IDC_STATIC,7,10,21,8
+    LTEXT           "Key2:",IDC_STATIC,73,10,21,8
+    LTEXT           "Key3:",IDC_STATIC,137,10,21,8
+    LTEXT           "Key4:",IDC_STATIC,203,10,21,8
+END
+
+IDD_FORMVIEW_RW DIALOG DISCARDABLE  0, 0, 258, 150
+STYLE WS_CHILD
+FONT 9, "宋体"
+BEGIN
+    EDITTEXT        IDC_EDIT_ADDR,51,19,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_DIGITAL,51,43,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_STR,51,70,40,14,ES_AUTOHSCROLL
+    PUSHBUTTON      "读数字",IDC_BUTTON_RD,102,45,50,14
+    PUSHBUTTON      "写数字",IDC_BUTTON_WD,157,43,50,14
+    PUSHBUTTON      "读字符串",IDC_BUTTON_RSTR,102,69,50,14
+    PUSHBUTTON      "写字符串",IDC_BUTTON_WSTR,157,69,50,14
+    LTEXT           "地址:",IDC_STATIC,9,22,21,8
+    LTEXT           "读写值：",IDC_STATIC,9,46,41,8
+    LTEXT           "读写值：",IDC_STATIC,9,73,41,8
+END
+
+IDD_FORMVIEW_SET DIALOG DISCARDABLE  0, 0, 301, 138
+STYLE WS_CHILD
+FONT 9, "宋体"
+BEGIN
+    GROUPBOX        "限制类型",IDC_STATIC,6,8,198,80
+    CONTROL         "限次",IDC_RADIO_CONFINE_M,"Button",BS_AUTORADIOBUTTON | 
+                    WS_GROUP,15,25,32,10
+    CONTROL         "限时(M)",IDC_RADIO_CONFINE_COUNT,"Button",
+                    BS_AUTORADIOBUTTON,15,45,56,10
+    CONTROL         "时间段",IDC_RADIO_CONFINE_SECTION,"Button",
+                    BS_AUTORADIOBUTTON,15,65,56,10
+    EDITTEXT        IDC_EDIT_MINUTE,73,43,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_COUNT,73,23,40,14,ES_AUTOHSCROLL
+    CONTROL         "DateTimePicker1",IDC_DATETIME_PICKER_DATE,
+                    "SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,73,63,61,
+                    15
+    CONTROL         "DateTimePicker2",IDC_DATETIMEPICKER_TIME,
+                    "SysDateTimePick32",DTS_RIGHTALIGN | DTS_UPDOWN | 
+                    WS_TABSTOP | 0x8,140,63,52,15
+    PUSHBUTTON      "设置期限",IDC_BUTTON_SET,238,13,50,14
+    PUSHBUTTON      "查询剩余",IDC_BUTTON_QUERY,238,39,50,14
+    PUSHBUTTON      "解除期限",IDC_BUTTON_BREAK,238,65,50,14
+    PUSHBUTTON      "测试期限",IDC_BUTTON_TEST,238,91,50,14
+    CONTROL         "到期是否弹窗",IDC_CHECK_PUP_WIN,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,121,117,64,10
+    EDITTEXT        IDC_EDIT_CONFINE_PSD,162,91,40,14,ES_AUTOHSCROLL
+    LTEXT           "期限密码:",IDC_STATIC,120,95,37,8
+    EDITTEXT        IDC_EDIT1,75,91,34,14,ES_MULTILINE | ES_AUTOHSCROLL
+    LTEXT           "期限设置：",IDC_STATIC,25,95,44,8
+END
+
+IDD_FORMVIEW_TIME DIALOG DISCARDABLE  0, 0, 249, 153
+STYLE WS_CHILD
+FONT 9, "宋体"
+BEGIN
+    EDITTEXT        IDC_EDIT_TIME,21,20,120,14,ES_AUTOHSCROLL | ES_READONLY
+    PUSHBUTTON      "读取时间",IDC_BUTTON_READ,21,48,50,14
+    PUSHBUTTON      "清空显示",IDC_BUTTON_CLEAN,86,48,50,14
+    PUSHBUTTON      "重设时间",IDC_BUTTON_RESET,152,48,50,14
+END
+
+IDD_FORMVIEW_PSD DIALOG DISCARDABLE  0, 0, 276, 155
+STYLE WS_CHILD
+FONT 9, "宋体"
+BEGIN
+    EDITTEXT        IDC_EDIT_OLD,63,22,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_NEW,63,44,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_NEW_REPT,63,65,40,14,ES_AUTOHSCROLL
+    PUSHBUTTON      "更改",IDC_BUTTON_SET,137,66,50,14
+    LTEXT           "旧密码",IDC_STATIC,16,25,41,8
+    LTEXT           "新密码:",IDC_STATIC,16,46,41,8
+    LTEXT           "确认密码:",IDC_STATIC,16,67,41,8
+END
+
+IDD_DIALOG_HLP DIALOG DISCARDABLE  0, 0, 305, 220
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "HLP"
+FONT 10, "System"
+BEGIN
+    PUSHBUTTON      "退出",IDCANCEL,248,199,50,14
+    EDITTEXT        IDC_EDIT2,7,7,291,188,ES_MULTILINE | ES_NUMBER | 
+                    WS_VSCROLL | WS_HSCROLL
+END
+
+IDD_DIALOG_SETLED DIALOG DISCARDABLE  0, 0, 258, 150
+STYLE WS_CHILD
+FONT 10, "System"
+BEGIN
+    DEFPUSHBUTTON   "Set",IDOK,69,87,50,14
+    LTEXT           "LedOn:",IDC_STATIC,40,31,24,8
+    EDITTEXT        IDC_EDIT1,77,25,40,14,ES_AUTOHSCROLL
+    LTEXT           "LedTime:",IDC_STATIC,40,51,31,8
+    EDITTEXT        IDC_EDIT3,77,45,40,14,ES_AUTOHSCROLL
+    CONTROL         "flag",IDC_CHECK1,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,
+                    77,66,28,10
+END
+
+
+#ifndef _MAC
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,1
+ PRODUCTVERSION 1,0,0,1
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404B0"
+        BEGIN
+            VALUE "CompanyName", "\0"
+            VALUE "FileDescription", "8K_Demo60 Microsoft 基础类应用程序\0"
+            VALUE "FileVersion", "1, 0, 0, 1\0"
+            VALUE "InternalName", "8K_Demo60\0"
+            VALUE "LegalCopyright", "版权所有 (C) 2010\0"
+            VALUE "LegalTrademarks", "\0"
+            VALUE "OriginalFilename", "8K_Demo60.EXE\0"
+            VALUE "ProductName", "8K_Demo60 应用程序\0"
+            VALUE "ProductVersion", "1, 0, 0, 1\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x804, 1200
+    END
+END
+
+#endif    // !_MAC
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO DISCARDABLE 
+BEGIN
+    IDD_ABOUTBOX, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 228
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 48
+    END
+
+    IDD_MY8K_DEMO60_DIALOG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 417
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 265
+    END
+
+    IDD_FORMVIEW_TEST, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 262
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 135
+    END
+
+    IDD_FORMVIEW_RW, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 251
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 143
+    END
+
+    IDD_FORMVIEW_SET, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 294
+        TOPMARGIN, 7
+    END
+
+    IDD_FORMVIEW_TIME, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 242
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 146
+    END
+
+    IDD_FORMVIEW_PSD, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 269
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 148
+    END
+
+    IDD_DIALOG_HLP, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 298
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 213
+    END
+
+    IDD_DIALOG_SETLED, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 251
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 143
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_ABOUTBOX            "关于 8K_Demo60(&A)..."
+END
+
+#endif    // Chinese (P.R.C.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+#define _AFX_NO_SPLITTER_RESOURCES
+#define _AFX_NO_OLE_RESOURCES
+#define _AFX_NO_TRACKER_RESOURCES
+#define _AFX_NO_PROPERTY_RESOURCES
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_CHS)
+#ifdef _WIN32
+LANGUAGE 4, 2
+#pragma code_page(936)
+#endif //_WIN32
+#include "res\8K_Demo60.rc2"  // non-Microsoft Visual C++ edited resources
+#include "l.chs\afxres.rc"          // Standard components
+#endif
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

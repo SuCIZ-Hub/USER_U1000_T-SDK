@@ -1,0 +1,43 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+获取序列号函数:BOOL SetLock(unsigned long uFunction,
+			   unsigned long *puParam,
+			   unsigned long uParam,
+			   char *pszParam,
+			   char *pszPsd,
+			   unsigned long uSerial,
+			   unsigned long uMini);
+
+*** 功能号:uFunction = 8 时：获取时钟锁的序列号
+*** uFun	：= 8
+*** puParam	：返回时钟锁的序列号
+*** uParam	：忽略
+*** pszParam：忽略
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值；如果pszPsd是管理密码，该值忽略。
+***----------------------------------------------------------------------------
+*** 返回值：
+*** 该函数的返回值如果为非0则函数成功执行
+
+*********************************************************************
+PB声明及代码示例
+*********************************************************************
+	Function integer  SetLock(integer Func,ref unsignedlong param,unsignedlong ling,string passw,
+	string password,unsignedlong Serial,unsignedlong mini) Library "cdll8.dll" alias for "SetLock;Ansi"
+************************************************
+	int functioncode,ret
+	unsignedlong Serial,mini,value,sn
+
+	Serial=long(sle_Serial.text)
+	mini=long(sle_mini.text)
+	lb_display.reset()
+	lb_display.additem("获取序列号")
+
+	ret = InitiateLock(Serial)//初始化加密锁
+
+	functioncode=8
+	ret = setlock(functioncode,sn,0,"","",Serial,mini)
+	lb_display.additem("序列号："+String(sn))
+	

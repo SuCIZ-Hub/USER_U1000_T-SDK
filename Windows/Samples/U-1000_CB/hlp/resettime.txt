@@ -1,0 +1,43 @@
+**********************************************
+函数API说明
+**********************************************
+设置加密锁时间函数：
+BOOL ResetTime(char* pszPsd,
+		unsigned long uSerial,
+		unsigned long uMini);
+
+*** 功能说明：此函数如果成功完成，将把时钟锁的当前时间设置为本机当前时间。只有动态密码才有权限重新设置时间。
+***
+*** 参数说明：
+*** pszPsd	：动态密码，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值。
+***
+*** 返回值：
+*** 该函数的返回值如果为非0则函数成功执行，如果为0，则参考错误号列表。LYFGetLastError()返回错误号。
+
+*********************************************************************
+CB声明及代码示例(详见LOCK.h)
+*********************************************************************
+#define LYFEXP		__declspec(dllimport)
+#endif // __LYF_CDLL8__
+
+#define In			 	// 输入参数
+#define Out			 	// 输出参数
+#define CALLAPI __stdcall
+
+LYFEXP  BOOL CALLAPI ResetTime(In char* pszPsd,
+			In unsigned long uSerial,
+			In unsigned long uMini);
+        {//算法具体实现请参看程序源码}
+************************************************
+        if (ResetTime(password, Serial, Mini))
+	{
+		Edit_Time->Text = "加密狗时间重设成功！";
+		Memo_Out->Text = "加密狗时间重设成功！";
+	}
+        else
+        {
+                ret = LYFGetLastErr();
+                Memo_Out->Text = "设置错误，错误编码：0x"+IntToHex(ret,2);
+        }

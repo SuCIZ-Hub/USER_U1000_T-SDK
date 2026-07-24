@@ -1,0 +1,50 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+写入加密锁函数：BOOL WriteLock(In unsigned long uAddr,
+					  In void *Buffer,
+					  In char *pszPsd,
+					  In unsigned long uSerial,
+					  In unsigned long uMini);
+
+*** 参数说明：
+*** uAddr	：要写入的起始地址，必须为从1开始到1151
+*** Buffer	：要写入的缓冲区指针。
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值，如果pszPsd是管理密码，该值可为任意值。
+***
+*** 返回值：
+*** 该函数的返回值如果为非0则函数成功执行
+
+///////////////////////////////////////////////////////////////////////////////
+
+*********************************************************************
+VB声明及代码示例
+*********************************************************************
+    Declare Function WriteLock Lib "cdll8.dll" (ByVal uAddr As Integer, ByVal Buffer As Long, ByVal pszPsd As String, 
+    ByVal uSerial As Long, ByVal Umini As Long) As Boolean
+	{//算法具体实现请参看程序源码}
+************************************************
+    Dim password As String, str As String, mini As Long, addr As Long, y1 As Boolean
+    
+    DisStr = "写入字符串"
+    Text30.Text = ""
+    LockAddress = CLng(Text12.Text) '读取输入地址 0-2005
+    password = Text13.Text
+    mini = CLng(Text14.Text)
+    SerialOk = CLng(Text9.Text)
+    str = Text16.Text
+    
+    y1 = WriteLock(LockAddress, VarPtr(str), password, SerialOk, mini)
+  
+    If y1 Then
+        DisStr = DisStr + vbNewLine + "字符串写入成功！"
+        DisStr = DisStr + vbNewLine + "写入地址：" + CStr(LockAddress)
+        DisStr = DisStr + vbNewLine + "写入字符串为：" + str
+   
+    Else
+        DisStr = DisStr + vbNewLine + "字符串写入错误,错误码：" + CStr(LYFGetLastErr())
+    
+    End If
+    Text30.Text = DisStr

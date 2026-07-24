@@ -1,0 +1,45 @@
+**********************************************
+函数API说明
+**********************************************
+设置加密锁时间函数：
+BOOL ResetTime(char* pszPsd,
+		unsigned long uSerial,
+		unsigned long uMini);
+
+*** 功能说明：此函数如果成功完成，将把时钟锁的当前时间设置为本机当前时间。只有动态密码才有权限重新设置时间。
+***
+*** 参数说明：
+*** pszPsd	：动态密码，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值。
+***
+*** 返回值：
+*** 该函数的返回值如果为非0则函数成功执行，如果为0，则参考错误号列表。
+
+*********************************************************************
+Delphi声明及代码示例
+*********************************************************************
+Function ReadTime(time:PLongInt;psw:PChar;a:LongInt;b:LongInt):Boolean;stdcall;external 'cdll8.dll';
+        {//算法具体实现请参看程序源码}
+************************************************
+var
+    password:PChar;
+    y1:Boolean;
+    mini:longint;
+    Serial:longint;
+begin
+
+    listbox_display.Clear;
+    listbox_display.Items.Add('重设加密狗时间');
+    password:=PChar(Edit_pwd.Text);
+    mini:=StrToInt(Edit_mini.Text);
+    Serial:=StrToInt(Edit_Serial.Text);
+    //ResetTime(pszPsd:PChar;SerialOK:longint;mini:longint):Boolean;
+    y1:=ResetTime(password,mini,Serial);
+    if y1 then
+      Listbox_display.Items.Add('重设时间成功')
+    else
+    begin
+    Listbox_display.Items.Add('设置失败，错误编码：');
+    ListBox_display.Items.Add(IntToStr(LYFGetLastErr()));
+ end

@@ -1,0 +1,40 @@
+**********************************************
+函数API说明
+**********************************************
+设置加密锁时间函数：
+BOOL ResetTime(char* pszPsd,
+		unsigned long uSerial,
+		unsigned long uMini);
+
+*** 功能说明：此函数如果成功完成，将把时钟锁的当前时间设置为本机当前时间。只有动态密码才有权限重新设置时间。
+***
+*** 参数说明：
+*** pszPsd	：动态密码，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值。
+***
+*** 返回值：
+*** 该函数的返回值如果为非0则函数成功执行
+
+*********************************************************************
+VB声明及代码示例
+*********************************************************************
+    Declare Function ResetTime Lib "cdll8.dll" (ByVal password As String, ByVal SerialOk As Long, ByVal mini As Long) As Boolean
+        {//算法具体实现请参看程序源码}
+************************************************
+    Dim mini As Long, pwd As String, retval As Long
+    
+    DisStr = "重设加密狗时间"
+    Text30.Text = ""
+    pwd = Text13.Text
+    mini = CLng(Text14.Text)
+    SerialOk = CLng(Text9.Text)
+    retval = ResetTime(pwd, SerialOk, mini)
+    
+    If retval Then
+        DisStr = DisStr + vbNewLine + "重设时间成功"
+        Text30.Text = DisStr
+    Else
+        DisStr = DisStr + vbNewLine + "重设时间失败，错误码：" + CStr(LYFGetLastErr())
+        Text30.Text = DisStr
+    End If

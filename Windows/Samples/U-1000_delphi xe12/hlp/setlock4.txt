@@ -1,0 +1,54 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+解除期限函数：BOOL SetLock(unsigned long uFunction,
+			   unsigned long *puParam,
+			   unsigned long uParam,
+			   char *pszParam,
+			   char *pszPsd,
+			   unsigned long uSerial,
+			   unsigned long uMini);
+*** 功能号:uFunction = 4 时：永久解除时间限制，或重新重置时钟锁期限
+*** uFun	：= 4
+*** puParam	：忽略
+*** uParam	：忽略
+*** pszParam：期限密码。注，当期限密码正确传入时，将永久解除时间限制。如要重置时间限制，请忽略此参数。
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值；如果pszPsd是管理密码，该值忽略。
+
+*********************************************************************
+Delphi声明及代码示例
+*********************************************************************
+Function SetLock(uFunction:LongInt;puParam:PLongInt;uParam:LongInt;pszParam:PChar;pszPsd:PChar;uSerial:LongInt;mini:longint):Boolean;stdcall;external 'cdll8.dll';
+************************************************
+var
+    functioncode :longint;
+    pszPsd : PChar;
+    pszParam : PChar;
+    timeLimit : longint;
+    ret : Boolean;
+    mini:longint;
+    Serial:longint;
+    puParam:LongInt;
+    uParam:LongInt;
+begin
+
+    ListBox_display.Clear;
+    ListBox_display.Items.Add('解除使用期限');
+    functioncode :=4;
+    pszPsd :=PChar(Edit_pwd.Text);
+    timelimit:=StrToInt(Edit8.Text);
+    mini:=StrToInt(Edit_mini.Text);
+    Serial:=StrToInt(Edit_serial.Text);
+    pszParam:=PChar(Edit24.Text);
+    ret:=SetLock(functioncode, @puParam,uParam, pszParam, pszPsd,Serial,mini);
+    if ret then
+    begin
+      ListBox_display.Items.Add('已解除使用期限！');
+      end
+    else
+    	begin
+    	ListBox_display.Items.Add('错误编码： ');
+       ListBox_display.Items.Add(IntToStr(LYFGetLastErr()));
+    end

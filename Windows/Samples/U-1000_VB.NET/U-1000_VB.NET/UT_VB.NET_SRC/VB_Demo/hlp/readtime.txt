@@ -1,0 +1,50 @@
+**********************************************
+函数API说明
+**********************************************
+读取加密锁时间函数：
+BOOL ReadTime(time_t *ptTime,
+	      char *pszPsd,
+	      unsigned long uSerial,
+	      unsigned long uMini);
+
+*** 功能说明：此函数取得时钟锁的当前时间。
+***
+*** 参数说明：
+*** ptTime	：该参数以time_t的形式表示；其值是从UTC时间年月日:00:00到当前时刻的秒数。
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值，如果pszPsd是管理密码，该值可为任意值。
+***
+*** 返回值：
+*** 该函数的返回值如果为非0则函数成功执行
+
+
+*********************************************************************
+VB.NET声明及代码示例
+*********************************************************************
+        Declare Function ReadTime Lib "cdll8.dll" (ByRef lockdata As Int32, ByVal password As String, ByVal SerialOk As Int32, ByVal mini As Int32) As Int32
+        {//算法具体实现请参看程序源码}
+************************************************
+        Dim ret, Serial, mini As Int32
+        Dim dd As Date
+        Dim rtime As Long
+
+        ListBox1.Items.Clear()
+        ListBox1.Items.Add("读取时间")
+
+        mini = Convert.ToUInt32(textBox_mini.Text)
+        Serial = Convert.ToUInt32(TextBox_Serial.Text)
+
+        ret = ReadTime(rtime, textBox_password.Text, Serial, mini)
+        dd = DateAdd("s", rtime + 28800, #1/1/1970#)
+
+        If (m_bReadDogTime = False) Then
+            ListBox1.Items.Add(CStr(dd))
+            TextBox7.Text = CStr(dd)
+        Else
+            ListBox1.Items.Add("时间读取失败," + "原因可能是：")
+            Checkerror(ret)
+            TextBox7.Text = "时间读取失败"
+
+        End If
+        ListBox1.Items.Add("")

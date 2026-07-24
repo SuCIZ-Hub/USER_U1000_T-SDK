@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">U1000Demo</string>
+    <string name="action_settings">Settings</string>
+    <string name="hello_world">Hello world!</string>
+    
+    <string name="main_textView_password">密 码：</string>
+    <string name="main_editText_password">abcdefgh</string>
+    <string name="main_textView_sn">序列号：</string>
+    <string name="main_editText_sn">0</string>
+    <string name="main_textView_mini">mini：</string>
+    <string name="main_editText_mini">3</string>
+    <string name="main_button_test">测试加密狗</string>
+    <string name="main_button_write_read">读写测试</string>
+    <string name="main_button_time">时间测试</string>
+    <string name="main_button_password">修改密码</string>
+    <string name="main_button_setlock_count">设置次数</string>
+    <string name="main_button_setlock_minute">设置分钟</string>
+    <string name="main_button_setlock_time">设置结束时间</string>
+    <string name="main_button_setlock_residual">查询期限</string>
+    <string name="main_button_setlock_cancellimit">取消期限</string>
+    <string name="main_button_counter">Counter运算</string>
+    
+   	<string name="test_title">测试加密狗</string>
+    <string name="test_textView_rand">随机数</string>
+    <string name="test_textView_lock">lock</string>
+    <string name="test_textView_shield">shield</string>
+    <string name="test_textView_key1">key1</string>
+    <string name="test_textView_key2">key2</string>
+    <string name="test_textView_key3">key3</string>
+    <string name="test_textView_key4">key4</string>
+    <string name="test_editText_rand"></string>
+    <string name="test_editText_lock"></string>
+    <string name="test_editText_shield"></string>
+    <string name="test_editText_key1">12345</string>
+    <string name="test_editText_key2">12345</string>
+    <string name="test_editText_key3">12345</string>
+    <string name="test_editText_key4">12345</string>
+    <string name="test_button_test">测试加密狗</string>
+    
+    <string name="readwrite_title">测试读写</string>
+    <string name="readwrite_textView_addr">地址</string>
+    <string name="readwrite_textView_number">数值</string>
+    <string name="readwrite_textView_string">字符串</string>
+    <string name="readwrite_editText_addr">地址</string>
+    <string name="readwrite_editText_number">数值</string>
+    <string name="readwrite_editText_string">数值</string>
+    <string name="readwrite_button_writenumber">写入数值</string>
+    <string name="readwrite_button_writestring">写入字符</string>
+    <string name="readwrite_button_readnumber">读出数值</string>
+    <string name="readwrite_button_readstring">读出字符</string>
+    
+    <string name="time_textView_current">加密狗当前时间</string>
+    <string name="time_editText_current">加密狗当前时间</string>
+    <string name="time_button_read">读取时间</string>
+    <string name="time_button_clear">清空显示</string>
+    <string name="time_button_reset">重设时间</string>
+    <string name="time_title">设置时间</string>
+    
+    <string name="password_textView_orig">输入旧密码</string>
+    <string name="password_textView_new">输入新密码</string>
+    <string name="password_textView_confirm">确认新密码</string>
+    <string name="password_editText_orig">输入旧密码</string>
+    <string name="password_editText_new">输入新密码</string>
+    <string name="password_editText_confirm">确认新密码</string>
+    <string name="password_button_change">更改密码</string>
+    <string name="password_title">修改密码</string>
+    
+    <string name="setlock_setlimit_textView_password">期限密码</string>
+    <string name="setlock_setlimit_editText_password">期限密码</string>
+    <string name="setlock_setlimit_button_set">设置期限</string>
+
+    <string name="setlock_setlimit_textView_minute">限时</string>
+    <string name="setlock_setlimit_editText_minute">限时</string>
+    <string name="setlock_setlimit_title_minute">设置分钟</string>
+
+    <string name="setlock_setlimit_textView_count">限次</string>
+    <string name="setlock_setlimit_editText_count">限次</string>
+    <string name="setlock_setlimit_title_count">设置次数</string>
+    
+    <string name="setlock_setlimit_textView_time">结束期限</string>
+    <string name="setlock_setlimit_textView_time_year">年</string>
+    <string name="setlock_setlimit_textView_time_month">月</string>
+ 	<string name="setlock_setlimit_textView_time_day">日</string>
+    <string name="setlock_setlimit_textView_time_hour">时</string>
+	<string name="setlock_setlimit_textView_time_minute">分</string>
+    <string name="setlock_setlimit_textView_time_second">秒</string>
+    <string name="setlock_setlimit_editText_time_year">2010</string>
+    <string name="setlock_setlimit_editText_time_month">1</string>
+ 	<string name="setlock_setlimit_editText_time_day">1</string>
+    <string name="setlock_setlimit_editText_time_hour">0</string>
+	<string name="setlock_setlimit_editText_time_minute">0</string>
+    <string name="setlock_setlimit_editText_time_second">0</string>
+    <string name="setlock_setlimit_title_time">设置到期时刻</string>
+    
+   	<string name="setlock_checklimit_textView_residual">剩余期限：</string>
+   	<string name="setlock_checklimit_textView_residual_status">期限类型为？，剩余期限为？</string>
+   	<string name="setlock_checklimit_button_residual">查询期限</string>
+   	<string name="setlock_checklimit_title">查询剩余期限</string>
+    
+    <string name="setlock_cancellimit_textView_password">期限密码</string>
+    <string name="setlock_cancellimit_textView_limit">limit值</string>
+    <string name="setlock_cancellimit_editText_password">期限密码</string>
+    <string name="setlock_cancellimit_editText_limit">limit</string>
+    <string name="setlock_cancellimit_button_cancel">解除期限</string>
+   	<string name="setlock_cancellimit_title">解除期限</string>
+    
+    <string name="setlock_testlimit_button_test">测试期限</string>
+    <string name="setlock_title">期限设置</string>
+    
+    <string name="setlock_sn">查询SN</string>
+    
+    <string name="counter_textView_sign">是否弹窗:</string>
+    <string name="counter_checkBox_sign">sign</string>
+    <string name="counter_textView_residual">剩余期限:</string>
+    <string name="counter_textView_residual_status">剩余类型？，剩余期限？</string>
+    <string name="counter_button_counter">counter计算</string>
+    <string name="counter_title">Counter</string>
+</resources>

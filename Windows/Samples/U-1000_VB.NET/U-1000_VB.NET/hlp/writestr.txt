@@ -1,0 +1,51 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+写入加密锁函数：BOOL WriteLock(In unsigned long uAddr,
+					  In void *Buffer,
+					  In char *pszPsd,
+					  In unsigned long uSerial,
+					  In unsigned long uMini);
+
+*** 参数说明：
+*** uAddr	：要写入的起始地址，必须为从1开始到1151
+*** Buffer	：要写入的缓冲区指针。
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值，如果pszPsd是管理密码，该值可为任意值。
+***
+*** 返回值：
+*** 该函数的返回值如果为非0则函数成功执行
+
+///////////////////////////////////////////////////////////////////////////////
+
+*********************************************************************
+VB.NET声明及代码示例
+*********************************************************************
+        Declare Function WriteLock Lib "cdll8.dll" (ByVal uAddr As Int32, ByVal Buffer As String, ByVal pszPsd As String, ByVal uSerial As Int32, ByVal Umini         As Int32) As Int32
+	{//算法具体实现请参看程序源码}
+************************************************
+	Dim addr, ret, Serial, mini As Int32
+        Dim writeStr As String
+
+        ListBox1.Items.Clear()
+        ListBox1.Items.Add("写入字符串")
+
+        mini = Convert.ToUInt32(textBox_mini.Text)
+        addr = Convert.ToInt32(textBox_addr.Text)
+        Serial = Convert.ToUInt32(TextBox_Serial.Text)
+        writeStr = textBox_str.Text
+
+        'WriteLock(ByVal uAddr As Integer, ByRef Buffer As String, ByVal pszPsd As String, ByVal uSerial As Long, ByVal Umini As Long) As Boolean
+        ret = WriteLock(addr, writeStr, textBox_password.Text, SerialOK, mini)
+
+        If (ret <> 0) Then
+
+            ListBox1.Items.Add("写入成功")
+            ListBox1.Items.Add("写入地址：" + textBox_addr.Text)
+            ListBox1.Items.Add("写入字符：" + writeStr)
+        Else
+            ListBox1.Items.Add("写入错误,错误码为" + Convert.ToString(ret) + "原因可能是：")
+            Checkerror(ret)
+        End If
+        ListBox1.Items.Add("")

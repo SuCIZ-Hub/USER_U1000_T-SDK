@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+{% load staticfiles %}
+<head>
+    <meta charset="UTF-8">
+    <title>登录</title>
+    <script src="{% static 'jquery-1.7.1.js' %}" type="text/javascript"></script>
+    <script src="{% static 'jquery.validate.js' %}" type="text/javascript"></script>
+    <script src="{% static 'jquery.metadata.js' %}" type="text/javascript"></script>
+    <script src="{% static 'yz.js' %}" type="text/javascript"></script>
+</head>
+<body>
+    <div id="div_obj"></div>
+
+    <div id="div_form">
+        <form name="form_login" method="post" action="." id="form_login">{% csrf_token %}
+
+            <span id="rand" class="hide"></span>
+            <!-- 保存$.get获得的随机数这里使用css来模拟隐藏的表单域 -->
+            <input type="hidden" id="{{ form.randlock32.id_for_label }}" name="{{ form.randlock32.html_name }}"/>
+            <!-- 保存lock32function的结果 -->
+    </div>
+    <label></label>
+    <table border="0" cellpadding="0" cellspacing="0" width="1000">
+        <!-- fwtable fwsrc="未命名" fwbase="12N9194T-93J.jpg" fwstyle="Dreamweaver" fwdocid = "1670332187" fwnested="0" -->
+        <tr>
+            <td>
+                <img src="{% static 'image/spacer.gif' %}" width="484" height="1" border="0" alt="" /></td>
+            <td>
+                <img src="{% static 'image/spacer.gif' %}" width="113" height="1" border="0" alt="" /></td>
+            <td>
+                <img src="{% static 'image/spacer.gif' %}" width="154" height="1" border="0" alt="" /></td>
+            <td>
+                <img src="{% static 'image/spacer.gif' %}" width="77" height="1" border="0" alt="" /></td>
+            <td>
+                <img src="{% static 'image/spacer.gif' %}" width="172" height="1" border="0" alt="" /></td>
+            <td>
+                <img src="{% static 'image/spacer.gif' %}" width="1" height="1" border="0" alt="" /></td>
+        </tr>
+        <tr>
+            <td colspan="5">
+                <img name="n12N9194T93J_r1_c1" src="{% static 'image/12N9194T-93J_r1_c1.jpg' %}" width="1000" height="252" border="0" id="n12N9194T93J_r1_c1" alt="" /></td>
+            <td>
+                <img src="{% static 'image/spacer.gif' %}" width="1" height="252" border="0" alt="" /></td>
+        </tr>
+        <tr>
+            <td rowspan="6">
+                <img name="n12N9194T93J_r2_c1" src="{% static 'image/12N9194T-93J_r2_c1.jpg' %}" width="484" height="403" border="0" id="n12N9194T93J_r2_c1" alt="" /></td>
+            <td colspan="3">
+                <img name="n12N9194T93J_r2_c2" src="{% static 'image/12N9194T-93J_r2_c2.jpg' %}" width="344" height="44" border="0" id="n12N9194T93J_r2_c2" alt="" /></td>
+            <td rowspan="6">
+                <img name="n12N9194T93J_r2_c5" src="{% static 'image/12N9194T-93J_r2_c5.jpg' %}" width="172" height="403" border="0" id="n12N9194T93J_r2_c5" alt="" /></td>
+            <td>
+                <img src="{% static 'image/spacer.gif' %}" width="1" height="44" border="0" alt="" /></td>
+        </tr>
+        <tr>
+            <td rowspan="4">
+                <img name="n12N9194T93J_r3_c2" src="{% static 'image/12N9194T-93J_r3_c2.jpg' %}" width="113" height="142" border="0" id="n12N9194T93J_r3_c2" alt="" /></td>
+            <td>
+                <input name="{{ form.username.html_name }}" type="text" id="{{ form.username.id_for_label }}" style="height:12px;width:148px;" />
+
+                <!--<img name="n12N9194T93J_r3_c3" src="image/12N9194T-93J_r3_c3.jpg" width="154" height="20" border="0" id="n12N9194T93J_r3_c3" alt="" />-->
+            </td>
+            <td rowspan="4">
+                <img name="n12N9194T93J_r3_c4" src="{% static 'image/12N9194T-93J_r3_c4.jpg' %}" width="77" height="142" border="0" id="n12N9194T93J_r3_c4" alt="" /></td>
+            <td>
+                <img src="{% static 'image/spacer.gif' %}" width="1" height="20" border="0" alt="" /></td>
+        </tr>
+        <tr>
+            <td>
+                <img name="n12N9194T93J_r4_c3" src="{% static 'image/12N9194T-93J_r4_c3.jpg' %}" width="154" height="12" border="0" id="n12N9194T93J_r4_c3" alt="" /></td>
+            <td>
+                <img src="{% static 'image/spacer.gif' %}" width="1" height="12" border="0" alt="" /></td>
+        </tr>
+        <tr>
+            <td>
+                <input name="{{ form.password.html_name }}" type="password" id="{{ form.password.id_for_label }}" style="height:13px;width:148px;" />
+                <!--<img name="n12N9194T93J_r5_c3" src="image/12N9194T-93J_r5_c3.jpg" width="154" height="20" border="0" id="n12N9194T93J_r5_c3" alt="" />-->
+            </td>
+            <td>
+                <img src="{% static 'image/spacer.gif' %}" width="1" height="20" border="0" alt="" /></td>
+        </tr>
+        <tr>
+            <td background="{% static 'image/12N9194T-93J_r6_c3.jpg' %}">
+                <label>
+                    <input type="submit" name="btn_login" value="登录" onclick="return sub();" id="btn_login" />
+                    <a id="reg" href="{% url 'accounts:accounts_register' %}">注册</a>
+                    &nbsp;
+                </label>
+            </td>
+            <td>
+                <img src="{% static 'image/spacer.gif' %}" width="1" height="90" border="0" alt="" /></td>
+        </tr>
+        <tr>
+            </form>
+    <td colspan="3">
+        <img name="n12N9194T93J_r7_c2" src="{% static 'image/12N9194T-93J_r7_c2.jpg' %}" width="344" height="217" border="0" id="n12N9194T93J_r7_c2" alt="" /></td>
+            <td>
+                <img src="{% static 'image/spacer.gif' %}" width="1" height="217" border="0" alt="" /></td>
+        </tr>
+    </table>
+
+</body>
+</html>

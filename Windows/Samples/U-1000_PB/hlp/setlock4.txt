@@ -1,0 +1,45 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+解除期限函数：BOOL SetLock(unsigned long uFunction,
+			   unsigned long *puParam,
+			   unsigned long uParam,
+			   char *pszParam,
+			   char *pszPsd,
+			   unsigned long uSerial,
+			   unsigned long uMini);
+*** 功能号:uFunction = 4 时：永久解除时间限制，或重新重置时钟锁期限
+*** uFun	：= 4
+*** puParam	：忽略
+*** uParam	：忽略
+*** pszParam：期限密码。注，当期限密码正确传入时，将永久解除时间限制。如要重置时间限制，请忽略此参数。
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值；如果pszPsd是管理密码，该值忽略。
+
+*********************************************************************
+PB声明及代码示例
+*********************************************************************
+        Function integer  SetLock(integer Func,ref unsignedlong param,unsignedlong ling,string passw,
+	string password,unsignedlong Serial,unsignedlong mini) Library "cdll8.dll" alias for "SetLock;Ansi"
+************************************************
+        int functioncode,countertype
+	unsignedlong Serial,mini,value,ret
+	string pass,qxm
+
+	pass=sle_pass.text
+	qxm=sle_qxm.text
+	Serial=long(sle_Serial.text)
+	mini=long(sle_mini.text)
+
+	lb_display.reset()
+	lb_display.additem("解除期限")
+
+	functioncode=4
+	ret=setlock(functioncode,value,1,qxm,pass,Serial,mini)
+
+	if ret<>0 then
+		lb_display.additem("期限解除成功")
+	else
+		lb_display.additem(checkerror(ret))
+	end if

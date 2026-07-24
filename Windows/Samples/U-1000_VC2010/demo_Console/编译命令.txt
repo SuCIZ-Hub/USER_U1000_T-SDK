@@ -1,0 +1,3 @@
+БрвыУќСюЃК
+
+cl /EHsc test_v2.cpp cdll8.lib

@@ -1,0 +1,93 @@
+**********************************************
+函数API说明
+**********************************************
+校验加密锁的函数：
+程序端：long ShieldPC(long uRandomNum,
+			unsigned short int uKey1,
+			unsigned short int uKey2,
+			unsigned short int uKey3,
+			unsigned short int uKey4);
+*** 功能说明：
+***		此函数根据输入的参数返回一个无符号的位整数。与Lock32_Function()
+***		的返回值相比较，如果两个返回值相等则说明时钟锁能够正常工作。
+***
+*** 参数说明：
+***		uRandomNum	：位随机数。
+***		uKey1		：位的Key值，需要与加密锁的对应值相等0-65535
+***		uKey2		：位的Key值，需要与加密锁的对应值相等0-65535
+***		uKey3		：位的Key值，需要与加密锁的对应值相等0-65535
+***		uKey4		：位的Key值，需要与加密锁的对应值相等0-65535
+***
+*** 返回值：
+***		该函数返回一个位无符号整形值。
+
+
+加密锁端：BOOL  Lock32_Function(long uRandomNum,
+				long *puRet,
+				unsigned long uSerial);
+*** 功能说明：此函数根据输入的参数，通过时钟锁的运算，返回一个无符号的位整数。
+*** 与ShieldPC()的返回值相比较，如果两个返回值相等则说明时钟锁能够正常工作。
+***
+*** 参数说明：
+*** uRandomNum：随机数,32位有符号整数。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的
+		第一个类似时钟锁的设备。
+*** 
+*** 返回值：
+*** 该函数返回一个位无符号整形值。
+
+*********************************************************************
+CB声明及代码示例(详见LOCK.h)
+*********************************************************************
+#define LYFEXP		__declspec(dllimport)
+
+#define In			 	// 输入参数
+#define Out			 	// 输出参数
+
+#define CALLAPI __stdcall
+LYFEXP  unsigned long CALLAPI ShieldPC(	In long uRandomNum,
+					In unsigned short int uKey1,
+					In unsigned short int uKey2,
+					In unsigned short int uKey3,
+					In unsigned short int uKey4);
+
+LYFEXP  BOOL CALLAPI Lock32_Function(In long uRandomNum,
+				Out long *puRet,
+				In unsigned long uSerial);
+        {//算法具体实现请参看程序源码}
+************************************************
+        long randnum,randLock32,randShield;
+	unsigned long Serial;
+        int key1,key2,key3,key4,index;
+        int ret = 0;
+        AnsiString str;
+        Serial = 0;
+        
+        InitData();
+        //产生随机数
+        key1 = StrToInt(Edit_key1->Text);
+        key2 = StrToInt(Edit_key2->Text);
+        key3 = StrToInt(Edit_key3->Text);
+        key4 = StrToInt(Edit_key4->Text);
+        Randomize;
+
+        randnum = 1073741824 * rand()+107374182 * rand();
+        str = "随机数："+IntToStr(randnum);
+        Serial = Edit_SN->Text.ToInt();
+
+        ret = Lock32_Function(randnum,&randLock32,Serial);
+        str = "Lock32_Function："+IntToStr(randLock32);
+
+        randShield = ShieldPC(randnum,key1,key2,key3,key4);
+        str = "shieldpc:"+ IntToStr(randShield);
+
+        if (randLock32 == randShield )
+        {
+                str = "加密锁校验正确";
+        }
+        else
+	{
+                ret = LYFGetLastErr();
+		Memo_Out->Text = "编码错误0x"+IntToHex(ret,2);
+                return;
+	}

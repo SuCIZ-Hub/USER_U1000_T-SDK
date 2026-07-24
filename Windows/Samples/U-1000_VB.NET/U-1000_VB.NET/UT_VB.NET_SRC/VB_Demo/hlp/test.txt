@@ -1,0 +1,83 @@
+**********************************************
+函数API说明
+**********************************************
+校验加密锁的函数：
+程序端：unsigned long ShieldPC(unsigned long uRandomNum,
+			unsigned short int uKey1,
+			unsigned short int uKey2,
+			unsigned short int uKey3,
+			unsigned short int uKey4);
+*** 功能说明：
+***		此函数根据输入的参数返回一个无符号的位整数。与Lock32_Function()
+***		的返回值相比较，如果两个返回值相等则说明时钟锁能够正常工作。
+***
+*** 参数说明：
+***		uRandomNum	：位随机数。
+***		uKey1		：位的Key值，需要与加密锁的对应值相等0-65535
+***		uKey2		：位的Key值，需要与加密锁的对应值相等0-65535
+***		uKey3		：位的Key值，需要与加密锁的对应值相等0-65535
+***		uKey4		：位的Key值，需要与加密锁的对应值相等0-65535
+***
+*** 返回值：
+***		该函数返回一个位无符号整形值。
+
+
+加密锁端：BOOL  Lock32_Function(unsigned long uRandomNum,
+				unsigned long *puRet,
+				unsigned long uSerial);
+*** 功能说明：此函数根据输入的参数，通过时钟锁的运算，返回一个无符号的位整数。
+*** 与ShieldPC()的返回值相比较，如果两个返回值相等则说明时钟锁能够正常工作。
+***
+*** 参数说明：
+*** uRandomNum：随机数,32位无符号整数。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的
+		第一个类似时钟锁的设备。
+*** 
+*** 返回值：
+*** 该函数返回一个位无符号整形值。
+
+*********************************************************************
+VB.net声明及代码示例
+*********************************************************************
+        Declare Function Lock32_Function Lib "cdll8.dll" (ByVal X As Int32, 
+        ByRef puRet As Int32, ByVal uSerial As Int32) As Int32
+        Declare Function ShieldPC Lib "cdll8.dll" Alias "ShieldPC" (ByVal X As Int32, 
+        ByVal key1 As Int32, ByVal key2 As Int32, ByVal key3 As Int32, ByVal key4 As Int32) As Int32
+        {//算法具体实现请参看程序源码}
+************************************************
+        Dim randnum As Int32, randLock32 As Int32, randShield As Int32, key1 As Int32
+	Dim key2 As Int32, key3 As Int32, key4 As Int32
+        Dim ret As Int32
+
+        SerialOK = 0
+        randShield = 8
+        key1 = Convert.ToUInt32(TextBox_key1.Text)
+        key2 = Convert.ToUInt32(TextBox_key2.Text)
+        key3 = Convert.ToUInt32(TextBox_key3.Text)
+        key4 = Convert.ToUInt32(TextBox_key4.Text)
+
+        ListBox1.Items.Clear()
+        Randomize()
+        randnum = 2094967295 * Rnd() + 1
+        ListBox1.Items.Add("随机数：" + Convert.ToString(randnum))
+        TextBox1.Text = Convert.ToString(randnum)
+
+        randShield = ShieldPC(randnum, key1, key2, key3, key4)  '程序函数
+        randShield = randShield And &H7FFFFFFF
+        ListBox1.Items.Add("shieldpc:" + Convert.ToString(randShield))
+        TextBox2.Text = Convert.ToString(randShield)
+
+        ret = Lock32_Function(randnum, randLock32, SerialOK)         '加密锁内部函数
+        randLock32 = randLock32 And &H7FFFFFFF'只取后31位有效数字
+        ListBox1.Items.Add("Lock32_Function:" + Convert.ToString(randLock32))
+        TextBox3.Text = Convert.ToString(randLock32)
+
+        If randLock32 = randShield Then
+
+            ListBox1.Items.Add("加密锁校验正确！")
+            TextBox4.Text = "加密狗锁检验正确！"
+        Else
+            TextBox4.Text = "key值错误或加密狗不存在！"
+            ListBox1.Items.Add("验证失败，错误码：" + Convert.ToString(randLock32))
+        End If
+        ListBox1.Items.Add("")

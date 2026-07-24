@@ -1,0 +1,61 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+获取时钟锁还要多少次到期函数:BOOL Counter(In char *pszPsd,
+					In unsigned long uSerial,
+					In unsigned long uMini,
+					In unsigned long uSign,
+					Out unsigned long *uCount);
+*** 功能说明：获取时钟锁还要多少次到期。
+***
+*** 参数说明：
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值，如果pszPsd是管理密码，该值可为任意值。
+*** uSign	：到期时是否弹出窗口提示，为弹出，为不弹。
+*** uCount	：出参，用来获取时钟锁还有多少次到期。
+***
+*** 返回值：
+*** 该函数的返回值如果为非0则函数成功执行
+
+*********************************************************************
+PB声明及代码示例
+*********************************************************************
+	Function integer Counter(ref string passw,unsignedlong Serial,unsignedlong mini,
+	unsignedlong tag,ref unsignedlong count) Library "cdll8.dll" alias for "Counter;Ansi"
+************************************************
+        int functioncode,countertype
+	unsignedlong Serial,mini,value,ret,flag
+	string pass,qxm
+	unsignedlong lock,shie=0,randnum,count
+
+	flag=0
+	pass=sle_pass.text
+	qxm=sle_qxm.text
+	Serial=long(sle_Serial.text)
+	mini=long(sle_mini.text)
+	lb_display.reset()
+	lb_display.additem("测试限时限次功能")
+
+	if cbx_1.checked then
+		flag=1
+	else
+		flag=0
+	end if
+	functioncode=4
+	ret=counter(pass,Serial,mini,flag,count)
+	Randomize(0)
+	randnum=65535 * rand(65535)
+	lb_display.additem("随机数："+String(randnum))
+
+	ret = lock32_function(randnum,lock,0)
+	lb_display.additem("lock32_function:"+String(lock))
+	shie=ShieldPC(randnum,key1,key2,key3,key4)
+	lb_display.additem("shieldpc:"+String(shie))
+
+	if shie=lock then
+		lb_display.additem("加密狗测试通过！" )
+		lb_display.additem( string(count))
+	else
+		lb_display.additem(checkerror(ret))
+	end if

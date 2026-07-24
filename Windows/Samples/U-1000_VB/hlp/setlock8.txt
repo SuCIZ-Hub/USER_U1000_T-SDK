@@ -1,0 +1,46 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+获取序列号函数:BOOL SetLock(unsigned long uFunction,
+			   unsigned long *puParam,
+			   unsigned long uParam,
+			   char *pszParam,
+			   char *pszPsd,
+			   unsigned long uSerial,
+			   unsigned long uMini);
+
+*** 功能号:uFunction = 8 时：获取时钟锁的序列号
+*** uFun	：= 8
+*** puParam	：返回时钟锁的序列号
+*** uParam	：忽略
+*** pszParam    ：忽略
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值；如果pszPsd是管理密码，该值忽略。
+***----------------------------------------------------------------------------
+*** 返回值：
+*** 该函数的返回值如果为非0则函数成功执行
+
+*********************************************************************
+VB声明及代码示例
+*********************************************************************
+    Declare Function SetLock Lib "cdll8.dll" (ByVal uFunction As Long, ByRef puParam As Long,  
+    ByVal uParam As Long, ByVal pszParam As String, ByVal pszPsd       
+    As String, ByVal uSerial As Long, ByVal Umini As Long) As Boolean
+************************************************
+    Dim sn As Long, SerialOk As Long, mini As Long, ret As Boolean
+    
+    DisStr = "获取序列号"
+    Text30.Text = ""
+    pwd = Text13.Text
+    mini = CLng(Text14.Text)
+    SerialOk = CLng(Text9.Text)
+    
+    ret = SetLock(8, sn, 0, "", pwd, SerialOk, mini)
+    If ret Then
+        DisStr = DisStr + vbNewLine + "序列号为：" + CStr(sn)
+    Else
+        DisStr = DisStr + vbNewLine + "序列号获取失败，错误码：" + CStr(LYFGetLastErr())
+
+    End If
+        Text30.Text = DisStr

@@ -1,0 +1,57 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+获取序列号函数:BOOL SetLock(unsigned long uFunction,
+			   unsigned long *puParam,
+			   unsigned long uParam,
+			   char *pszParam,
+			   char *pszPsd,
+			   unsigned long uSerial,
+			   unsigned long uMini);
+
+*** 功能号:uFunction = 8 时：获取时钟锁的序列号
+*** uFun	：= 8
+*** puParam	：返回时钟锁的序列号
+*** uParam	：忽略
+*** pszParam：忽略
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值；如果pszPsd是管理密码，该值忽略。
+***----------------------------------------------------------------------------
+*** 返回值：
+*** 该函数的返回值如果为非0则函数成功执行，如果为0，则参考错误号列表
+    返回错误号。
+
+*********************************************************************
+Delphi声明及代码示例
+*********************************************************************
+Function SetLock(uFunction:LongInt;puParam:PLongInt;uParam:LongInt;pszParam:PChar;pszPsd:PChar;uSerial:LongInt;mini:longint):Boolean;stdcall;external 'cdll8.dll';
+************************************************
+var
+pszParam  :PChar;
+     puParam:LongInt;
+    uParam:LongInt;
+     pszPsd:PChar;
+     functioncode:longint;
+     mini:longint;
+     Serial:longint;
+     ret:Boolean;
+begin
+    uParam:=0;
+    pszParam:='';
+    listbox_display.Clear;
+    listbox_display.Items.add('读取序列号');
+    pszPsd:=PChar(Edit_pwd.Text);
+    functioncode:=8;
+    mini:=StrToInt(Edit_mini.Text);
+    Serial:=StrToInt(Edit_serial.Text);
+    ret:=SetLock(functioncode, @puParam,uParam, pszParam, pszPsd,Serial,mini);
+    if ret then
+    begin
+      ListBox_display.Items.Add('序列号为：'+IntToStr(puParam));
+      end
+    else
+    	begin
+    	ListBox_display.Items.Add('错误编码： ');
+      ListBox_display.Items.Add(IntToStr(LYFGetLastErr()));
+    end

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+{% load staticfiles %}
+<head>
+    <meta charset="UTF-8">
+    <title>注册</title>
+</head>
+<body>
+<div id="div_form">
+    <form name="form_reg" method="post" action="." id="form_reg">{% csrf_token %}
+
+
+    </div>
+    <table border="0" cellpadding="0" cellspacing="0" width="1000">
+  <tr>
+    <td><img src="{% static 'image/spacer.gif' %}" width="484" height="1" border="0" alt="" /></td>
+    <td><img src="{% static 'image/spacer.gif' %}" width="343" height="1" border="0" alt="" /></td>
+    <td><img src="{% static 'image/spacer.gif' %}" width="173" height="1" border="0" alt="" /></td>
+    <td><img src="{% static 'image/spacer.gif' %}" width="1" height="1" border="0" alt="" /></td>
+  </tr>
+  <tr>
+    <td colspan="3"><img name="n12N9194T93J_r1_c1" src="{% static 'image/12N9194T-93J_r1_c1.jpg' %}" width="1000" height="251" border="0" id="n12N9194T93J_r1_c1" alt="" /></td>
+    <td><img src="{% static 'image/spacer.gif' %}" width="1" height="251" border="0" alt="" /></td>
+  </tr>
+  <tr>
+    <td rowspan="2"><img name="n12N9194T93J_r2_c1" src="{% static 'image/12N9194T-93J_r2_c1.jpg' %}" width="484" height="404" border="0" id="n12N9194T93J_r2_c1" alt="" /></td>
+    <td ><p>&nbsp;</p>
+      <table width="279" border="0" align="center" cellpadding="0" cellspacing="0">
+      <tr>
+        <td width="69" align="center"><div align="center" class="STYLE1">用户名</div></td>
+        <td width="210" align="center">
+              <input name="{{ userform.username.html_name }}" type="text" id="{{ userform.username.id_for_label}}" class="input_reg" style="height:12px;width:148px;" required />
+
+      </tr>
+      <tr>
+        <td width="69" align="center"><div align="center" class="STYLE1">密码</div></td>
+        <td width="210" align="center">
+              <input name="{{ userform.password.html_name }}" type="password" id="{{ userform.password.id_for_label }}" class="input_reg" style="height:12px;width:148px;" required />
+
+      </tr>
+          <tr>
+        <td width="69" align="center"><div align="center" class="STYLE1">确认密码</div></td>
+        <td width="210" align="center">
+              <input name="{{ userform.password2.html_name }}" type="password" id="{{ userform.password2.id_for_label }}" class="input_reg" style="height:12px;width:148px;" required />
+
+      </tr>
+      <tr>
+        <td width="69" align="center"><div align="center" class="STYLE1">key1</div></td>
+        <td width="210" align="center">
+              <input name="{{ keysform.key1.html_name }}" type="number" id="{{ keysform.key1.id_for_label }}" class="input_reg" style="height:12px;width:148px;" />
+
+      </tr>
+    <tr>
+        <td width="69" align="center"><div align="center" class="STYLE1">key2</div></td>
+        <td width="210" align="center">
+              <input name="{{ keysform.key2.html_name }}" type="number" id="{{ keysform.key2.id_for_label }}" class="input_reg" style="height:12px;width:148px;" />
+
+      </tr>
+       <tr>
+        <td width="69" align="center"><div align="center" class="STYLE1">key3</div></td>
+        <td width="210" align="center">
+              <input name="{{ keysform.key3.html_name }}" type="number" id="{{ keysform.key3.id_for_label }}" class="input_reg" style="height:12px;width:148px;" />
+
+      </tr> <tr>
+        <td width="69" align="center"><div align="center" class="STYLE1">key4</div></td>
+        <td width="210" align="center">
+              <input name="{{ keysform.key4.html_name }}" type="number" id="{{ keysform.key4.id_for_label }}" class="input_reg" style="height:12px;width:148px;" />
+
+      </tr>
+      <tr>
+        <td colspan="2" align="center"><span class="STYLE1">
+          </span><span class="STYLE1"><label>          </label>
+        </span>          <label><div align="center" class="STYLE1">
+            <input type="submit" name="Button1" value="注册" id="Button1" />
+            </div>
+        </label></td>
+        </tr>
+    </table></td>
+     </form>
+    <td rowspan="2"><img name="n12N9194T93J_r2_c3" src="{% static 'image/12N9194T-93J_r2_c3.jpg' %}" width="173" height="404" border="0" id="n12N9194T93J_r2_c3" alt="" /></td>
+    <td><img src="{% static 'image/spacer.gif' %}" width="1" height="188" border="0" alt="" /></td>
+  </tr>
+  <tr>
+    <td><img name="n12N9194T93J_r3_c2" src="{% static 'image/12N9194T-93J_r7_c2.jpg' %}" width="343" height="216" border="0" id="n12N9194T93J_r3_c2" alt="" /></td>
+    <td><img src="{% static 'image/spacer.gif' %}" width="1" height="216" border="0" alt="" /></td>
+  </tr>
+</table>
+
+</body>
+</html>

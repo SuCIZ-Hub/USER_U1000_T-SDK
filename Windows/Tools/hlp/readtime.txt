@@ -1,0 +1,51 @@
+**********************************************
+函数API说明
+**********************************************
+读取加密锁时间函数：
+BOOL ReadTime(time_t *ptTime,
+	      char *pszPsd,
+	      unsigned long uSerial,
+	      unsigned long uMini);
+
+*** 功能说明：此函数取得时钟锁的当前时间。
+***
+*** 参数说明：
+*** ptTime	：该参数以time_t的形式表示；其值是从UTC时间年月日:00:00到当前时刻的秒数。
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值，如果pszPsd是管理密码，该值可为任意值。
+***
+*** 返回值：
+*** 该函数的返回值如果为非0则函数成功执行，如果为0，则参考错误号列表。LYFGetLastError()返回错误号。
+
+
+*********************************************************************
+VC声明及代码示例
+*********************************************************************
+#define LYFEXP		__declspec(dllimport)
+#endif // __LYF_CDLL8__
+
+#define In			 	// 输入参数
+#define Out			 	// 输出参数
+#define CALLAPI __stdcall
+LYFEXP  BOOL CALLAPI ReadTime(Out time_t *ptTime,
+			In char *pszPsd,
+			In unsigned long uSerial,
+			In unsigned long uMini);
+        {//算法具体实现请参看程序源码}
+************************************************
+	CString strRTCTime;
+	time_t	tLockTime = 0;
+
+	if (ReadTime(&tLockTime,(LPTSTR)(LPCTSTR)m_strPsd, m_dwSerial, m_dwMini))
+	{
+		CTime cLockData(tLockTime);
+		m_strTime.Format("%d-%d-%d %d:%d:%d",cLockData.GetYear(),cLockData.GetMonth(),cLockData.GetDay(),cLockData.GetHour(),cLockData.GetMinute(),cLockData.GetSecond());
+		m_strDisplay.Format("读取加密狗时间\r\n%d-%d-%d %d:%d:%d",cLockData.GetYear(),cLockData.GetMonth(),cLockData.GetDay(),cLockData.GetHour(),cLockData.GetMinute(),cLockData.GetSecond());
+	}
+	else
+	{
+		m_strTime.Format("时间读取错误!");
+		m_strDisplay.Format("读取失败，错误码：0x%08x",LYFGetLastErr());
+	}
+	m_strDisplay = strDisplayInfo;

@@ -1,0 +1,84 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+查询剩余函数：BOOL SetLock(unsigned long uFunction,
+			   unsigned long *puParam,
+			   unsigned long uParam,
+			   char *pszParam,
+			   char *pszPsd,
+			   unsigned long uSerial,
+			   unsigned long uMini);
+*** 功能号:uFunction = 0 时：函数返回时钟锁剩余的使用次数/时间
+*** uFun	：= 0
+*** puParam	：返回剩余次数/分钟
+*** uParam	：忽略
+*** pszParam：忽略
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值；如果pszPsd是管理密码，该值忽略。
+
+CB声明及代码示例(详见LOCK.h)
+*********************************************************************
+#define LYFEXP	__declspec(dllimport)
+
+#define In			 	// 输入参数
+#define Out			 	// 输出参数
+
+#define CALLAPI __stdcall
+
+LYFEXP  BOOL CALLAPI SetLock(In unsigned long uFunction,
+			In Out unsigned long *puParam,
+			In unsigned long uParam,
+			In char *pszParam,
+			In char *pszPsd,
+			In unsigned long uSerial,
+			In unsigned long uMini);
+************************************************
+	unsigned long tmp,type;
+        char tempchar[20] = {0};
+        AnsiString tempStr;
+
+        if (!SetLock(6, &type, 0, "", password,Serial,Mini))//获取期限类型
+	{
+		ret = LYFGetLastErr();
+                Memo_Out->Text = "错误编码：0x" + IntToHex(ret,2);
+		return;
+	}
+        int m_nCounter = type;
+
+	ret = SetLock(0, &tmp, 0, "", password, Serial, Mini);
+        if(((long)tmp)==-1)
+		itoa(tmp,tempchar,10);
+	else
+	        //_itoa(tmp, tempchar, 10);
+	        ultoa(tmp,tempchar,10);
+        if(ret)
+	{
+
+		if(m_nCounter == LIMIT_TYPE_LENGTH)
+		{
+			tempStr = "在本期限内剩余时间";
+			tempStr += tempchar;
+			tempStr += "分钟";
+		}
+		else if(m_nCounter == LIMIT_TYPE_COUNT)
+		{
+			tempStr = "在本期限内剩余次数为";
+			tempStr += tempchar;
+			tempStr += "次";
+		}
+		else if(m_nCounter == LIMIT_TYPE_QUANTUM)
+		{
+			tempStr = "在本期限内剩时间";
+			tempStr += tempchar;
+			tempStr += "分";
+		}else
+			tempStr="没有进行限时限次选择！";
+	}
+        else
+	{
+                ret = LYFGetLastErr();
+		tempStr = " 错误编码：0x" + IntToStr(ret);
+		tempStr = tempStr + tempchar;
+	}
+	Memo_Out->Text = "查询剩余\r\n" + tempStr+ "\r\n";

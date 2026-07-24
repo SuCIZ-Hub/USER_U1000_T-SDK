@@ -1,0 +1,53 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+解除期限函数：BOOL SetLock(unsigned long uFunction,
+			   unsigned long *puParam,
+			   unsigned long uParam,
+			   char *pszParam,
+			   char *pszPsd,
+			   unsigned long uSerial,
+			   unsigned long uMini);
+*** 功能号:uFunction = 4 时：永久解除时间限制，或重新重置时钟锁期限
+*** uFun	：= 4
+*** puParam	：忽略
+*** uParam	：忽略
+*** pszParam：期限密码。注，当期限密码正确传入时，将永久解除时间限制。如要重置时间限制，请忽略此参数。
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值；如果pszPsd是管理密码，该值忽略。
+
+*********************************************************************
+CB声明及代码示例(详见LOCK.h)
+*********************************************************************
+#define LYFEXP	__declspec(dllimport)
+
+#define In			 	// 输入参数
+#define Out			 	// 输出参数
+
+#define CALLAPI __stdcall
+
+LYFEXP  BOOL CALLAPI SetLock(In unsigned long uFunction,
+			In Out unsigned long *puParam,
+			In unsigned long uParam,
+			In char *pszParam,
+			In char *pszPsd,
+			In unsigned long uSerial,
+			In unsigned long uMini);
+************************************************
+        AnsiString tempStr;
+
+        unsigned long tmp = 1;
+
+	ret = SetLock(4, &tmp, tmp, termpsd, password, Serial, Mini);
+	if(!ret)
+	{
+                ret = LYFGetLastErr();
+		tempStr = " 错误编码：0x" + IntToHex(ret,2);;
+	}
+	else
+	{
+		tempStr="限制解除成功！";
+	}
+
+	Memo_Out->Text = "解除期限\r\n"+tempStr+"\r\n\r\n";

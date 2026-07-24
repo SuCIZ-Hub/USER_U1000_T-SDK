@@ -1,0 +1,43 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+读取加密锁函数：BOOL ReadLock(unsigned long uAddr,
+			void *pBuffer,
+			char *pszPsd,
+			unsigned long uSerial,
+			unsigned long uMini);
+*** 功能说明：从时钟锁的存储器中读出数据，该函数读取从指定地址开始的字节数据。
+***
+*** 参数说明：
+*** uAddr	：要读取的起始地址，必须为从1开始到1792
+*** Buffer	：要读取的缓冲区指针。
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值，如果pszPsd是管理密码，该值可为任意值。
+***
+*** 返回值：
+*** 该函数的返回值如果为非0则函数成功执行
+
+*********************************************************************
+VB声明及代码示例
+*********************************************************************
+    Declare Function ReadLock Lib "cdll8.dll" (ByVal uAddr As Integer, ByVal pBuffer As Long, ByVal pszPsd As String, ByVal uSerial As Long, ByVal Umini 	    As Long) As Boolean
+************************************************
+    Dim lockdata As String, mini As Long, password As String, addr As Long, y1 As Boolean, showdata
+    
+    DisStr = "读取字符"
+    Text30.Text = ""
+    LockAddress = CLng(Text12.Text) '读取输入地址 0-2005
+    password = Text13.Text
+    mini = CLng(Text14.Text)
+    SerialOk = CLng(Text9.Text)
+    
+    y1 = ReadLock(LockAddress, VarPtr(lockdata), password, SerialOk, mini)
+    If y1 Then
+        DisStr = DisStr + vbNewLine + "读取成功！"
+        DisStr = DisStr + vbNewLine + "读取地址：" + CStr(LockAddress)
+        DisStr = DisStr + vbNewLine + "读取字符为：" + lockdata
+    Else
+        DisStr = DisStr + vbNewLine + "读取失败，错误码：" + CStr(LYFGetLastErr())
+     End If
+    Text30.Text = DisStr

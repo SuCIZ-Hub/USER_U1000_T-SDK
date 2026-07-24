@@ -1,0 +1,71 @@
+**********************************************
+函数API说明
+**********************************************
+校验加密锁的函数：
+程序端：long ShieldPC(long uRandomNum,
+			unsigned short int uKey1,
+			unsigned short int uKey2,
+			unsigned short int uKey3,
+			unsigned short int uKey4);
+*** 功能说明：
+***		此函数根据输入的参数返回一个无符号的位整数。与Lock32_Function()
+***		的返回值相比较，如果两个返回值相等则说明时钟锁能够正常工作。
+***
+*** 参数说明：
+***		uRandomNum	：位随机数。
+***		uKey1		：位的Key值，需要与加密锁的对应值相等0-65535
+***		uKey2		：位的Key值，需要与加密锁的对应值相等0-65535
+***		uKey3		：位的Key值，需要与加密锁的对应值相等0-65535
+***		uKey4		：位的Key值，需要与加密锁的对应值相等0-65535
+***
+*** 返回值：
+***		该函数返回一个位无符号整形值。
+
+
+加密锁端：BOOL  Lock32_Function(long uRandomNum,
+				long *puRet,
+				unsigned long uSerial);
+*** 功能说明：此函数根据输入的参数，通过时钟锁的运算，返回一个无符号的位整数。
+*** 与ShieldPC()的返回值相比较，如果两个返回值相等则说明时钟锁能够正常工作。
+***
+*** 参数说明：
+*** uRandomNum：随机数,32位有符号整数。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的
+		第一个类似时钟锁的设备。
+*** 
+*** 返回值：
+*** 该函数返回一个位无符号整形值。
+
+*********************************************************************
+VB声明及代码示例
+*********************************************************************
+    Declare Function Lock32_Function Lib "cdll8.dll" (ByVal X As Long, ByRef puRet As Long, ByVal uSerial As Long) As Boolean
+    Declare Function ShieldPC Lib "cdll8.dll" (ByVal X As Long, ByVal key1 As Long, ByVal key2 As Long, ByVal key3 As Long, ByVal key4 As Long) As Long
+        {//算法具体实现请参看程序源码}
+************************************************
+    Dim randnum As Long, randLock32 As Boolean, randShield As Long, key1 As Long, key2 As Long, key3 As Long, key4 As Long, ret
+    Dim str As String
+    
+    DisStr = "测试"
+    Text30.Text = ""
+    key1 = CLng(Text4.Text)
+    key2 = CLng(Text5.Text)
+    key3 = CLng(Text6.Text)
+    key4 = CLng(Text11.Text)
+    SerialOk = CLng(Text9.Text)
+    
+    Randomize
+    randnum = &H7FFFFFFF * (Rnd() * 2 - 1)
+    Text1.Text = Hex(randnum)
+  
+    randShield = shieldpc(randnum, key1, key2, key3, key4)  '程序函数
+    'randShield = randShield And &H7FFFFFFF
+    Text2.Text = (randShield)
+        
+    randLock32 = Lock32_Function(randnum, ret, SerialOk)        '加密锁内部函数
+    If randLock32 Then
+    'ret = ret And &H7FFFFFFF                  '只取后31位有效数字
+    Text3.Text = (ret)
+    Else
+    Text3.Text = "ERR:0x" & Hex(LYFGetLastErr)
+    End If

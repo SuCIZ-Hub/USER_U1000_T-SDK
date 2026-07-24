@@ -1,0 +1,82 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+获取时钟锁还要多少次到期函数:BOOL Counter(In char *pszPsd,
+					In unsigned long uSerial,
+					In unsigned long uMini,
+					In unsigned long uSign,
+					Out unsigned long *uCount);
+*** 功能说明：获取时钟锁还要多少次到期。
+***
+*** 参数说明：
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值，如果pszPsd是管理密码，该值可为任意值。
+*** uSign	：到期时是否弹出窗口提示，为弹出，为不弹。
+***	uCount	：出参，用来获取时钟锁还有多少次到期。
+***
+*** 返回值：
+*** 该函数的返回值如果为非0则函数成功执行
+
+*********************************************************************
+VC声明及代码示例(详见lock.h)
+*********************************************************************
+#define LYFEXP	__declspec(dllimport)
+
+#define In			 	// 输入参数
+#define Out			 	// 输出参数
+
+#define CALLAPI __stdcall
+
+LYFEXP  BOOL CALLAPI Counter(In char *pszPsd,
+			In unsigned long uSerial,
+			In unsigned long uMini,
+			In unsigned long uSign,
+			Out unsigned long *uCount);
+************************************************
+        unsigned long LockData = 0;
+	unsigned long x,y2,y1;  
+        CString str;
+	char randdata[20],fromLock[50],fromPc[20],LockAndPc[100]=" ";
+	if (((CButton *)GetDlgItem(IDC_CHECK1))->GetCheck())
+	{
+		Counter((LPTSTR)(LPCTSTR)m_strPwd,m_nSerial,m_mini,1, &LockData);
+	}else
+	{
+		Counter((LPTSTR)(LPCTSTR)m_strPwd,m_nSerial,m_mini,0, &LockData);
+	}
+
+	srand(clock());
+	x=rand() * 60035+rand()*2151+rand()*206+rand()*168; 
+	_ultoa(x,randdata,16);
+
+	Lock32_Function(x, &y1, m_nSerial);
+	_ultoa(y1,fromLock,16);
+
+	y2 = ShieldPC(x,(unsigned short)m_nkey1,(unsigned short)m_nkey2,(unsigned short)m_nkey3,(unsigned short)m_nkey4);
+   	_ultoa( y2,fromPc,16);
+	if  (y1==y2 )
+	{
+		char errCode[16] = {0};
+		_itoa(LockData, errCode, 10);
+		sprintf(fromLock,"加密锁功能正常！%s", errCode);
+	}
+	else
+	{
+		sprintf(fromLock, "错误编码0x%08x", LYFGetLastErr());
+	}
+
+	if (((CButton *)GetDlgItem(IDC_RADIO4))->GetCheck() ||((CButton *)GetDlgItem(IDC_RADIO5))->GetCheck() )
+	{
+		str.Format("随机数：%lu\r\nLock32_Function：%lu\r\nshieldPC：%lu\r\n%s",x,y1,y2,fromLock);
+	    m_strDisplay="测试限时\\限次\r\n"+str+"\r\n\r\n";
+	}
+	else if (((CButton *)GetDlgItem(IDC_RADIO6))->GetCheck())
+	{
+		str.Format("随机数：%lu\r\nLock32_Function：%lu\r\nshieldPC：%lu\r\n%s",x,y1,y2,fromLock);
+		m_strDisplay="测试最终期限\r\n"+str+"\r\n\r\n";
+	}
+	else
+	{
+		m_strDisplay="没选择测试项！\r\n请选择限时 限次或最终期限";
+	}

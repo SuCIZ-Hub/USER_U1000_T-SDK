@@ -1,0 +1,4 @@
+// Microsoft Developer Studio generated Help ID include file.
+// Used by 8K_Demo60.rc
+//
+#define HIDC_BUTTON_GET_SERIAL          0x806603ec    // IDD_MY8K_DEMO60_DIALOG

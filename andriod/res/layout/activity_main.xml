@@ -1,0 +1,211 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingBottom="@dimen/activity_vertical_margin"
+    android:paddingLeft="@dimen/activity_horizontal_margin"
+    android:paddingRight="@dimen/activity_horizontal_margin"
+    android:paddingTop="@dimen/activity_vertical_margin"
+    android:orientation="vertical">
+
+
+    <LinearLayout
+	android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+        
+    <TextView android:id="@+id/main_textView_password"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/main_textView_password"
+        android:ems="4"
+        android:gravity="right"
+        />
+    <EditText android:id="@+id/main_editText_password"
+        android:layout_weight="1"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="@string/main_editText_password"
+        />
+    </LinearLayout>
+    
+    <LinearLayout
+	android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+        
+    <TextView android:id="@+id/main_textView_sn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/main_textView_sn"
+        android:ems="4"
+        android:gravity="right"
+        />
+
+    <EditText
+        android:id="@+id/main_editText_sn"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:hint="@string/main_editText_sn"
+        android:inputType="numberDecimal" />
+
+    </LinearLayout>
+    
+        <LinearLayout
+	android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+        
+    <TextView android:id="@+id/main_textView_mini"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/main_textView_mini"
+		android:ems="4"
+        android:gravity="right"
+   	     />
+
+    <EditText
+        android:id="@+id/main_editText_mini"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:hint="@string/main_editText_mini"
+        android:inputType="numberDecimal" />
+
+    </LinearLayout>
+
+	<LinearLayout
+	    android:layout_width="match_parent"
+	    android:layout_height="wrap_content"
+	    android:orientation="vertical" >
+
+		<LinearLayout
+		    android:layout_width="wrap_content"
+		    android:layout_height="match_parent" >
+
+			<Button
+			    android:id="@+id/main_button_test"
+			    style="?android:attr/buttonStyleSmall"
+			    android:layout_width="wrap_content"
+			    android:layout_height="wrap_content"
+			    android:ems="7"
+			    android:gravity="center"
+			    android:onClick="onTest"
+			    android:text="@string/main_button_test" />
+
+			<Button
+			    android:id="@+id/main_button_write_read"
+			    style="?android:attr/buttonStyleSmall"
+			    android:layout_width="wrap_content"
+			    android:layout_height="wrap_content"
+			    android:ems="7"
+			    android:gravity="center"
+			    android:onClick="OnReadWrite"
+			    android:text="@string/main_button_write_read" />
+
+		</LinearLayout>
+
+	    <LinearLayout
+	        android:layout_width="match_parent"
+	        android:layout_height="wrap_content" >
+
+	        <Button
+	            android:id="@+id/main_button_time"
+	            style="?android:attr/buttonStyleSmall"
+	            android:layout_width="wrap_content"
+	            android:layout_height="wrap_content"
+	            android:ems="7"
+	            android:gravity="center"
+	            android:onClick="OnTime"
+	            android:text="@string/main_button_time" />
+
+	        <Button
+	            android:id="@+id/main_button_password"
+	            style="?android:attr/buttonStyleSmall"
+	            android:layout_width="wrap_content"
+	            android:layout_height="wrap_content"
+	            android:ems="7"
+	            android:gravity="center"
+	            android:onClick="OnPassword"
+	            android:text="@string/main_button_password" />
+
+	    </LinearLayout>
+
+	    <LinearLayout
+	        android:layout_width="match_parent"
+	        android:layout_height="wrap_content" >
+
+	        <Button
+	            android:id="@+id/main_button_setlock_count"
+	            style="?android:attr/buttonStyleSmall"
+	            android:layout_width="wrap_content"
+	            android:layout_height="wrap_content"
+	            android:ems="7"
+	            android:gravity="center"
+	            android:onClick="OnSetCount"
+	            android:text="@string/main_button_setlock_count" />
+
+	        <Button
+	            android:id="@+id/main_button_setlock_minute"
+	            style="?android:attr/buttonStyleSmall"
+	            android:layout_width="wrap_content"
+	            android:layout_height="wrap_content"
+	            android:ems="7"
+	            android:gravity="center"
+	            android:onClick="OnSetMinute"
+	            android:text="@string/main_button_setlock_minute" />
+	    </LinearLayout>
+
+	    <LinearLayout
+	        android:layout_width="match_parent"
+	        android:layout_height="wrap_content" >
+
+	        <Button
+	            android:id="@+id/main_button_setlock_time"
+	            style="?android:attr/buttonStyleSmall"
+	            android:layout_width="wrap_content"
+	            android:layout_height="wrap_content"
+	            android:ems="7"
+	            android:gravity="center"
+	            android:onClick="OnSetTime"
+	            android:text="@string/main_button_setlock_time" />
+
+	        <Button
+	            android:id="@+id/main_button_setlock_residual"
+	            style="?android:attr/buttonStyleSmall"
+	            android:layout_width="wrap_content"
+	            android:layout_height="wrap_content"
+	            android:ems="7"
+	            android:gravity="center"
+	            android:onClick="OnResidual"
+	            android:text="@string/main_button_setlock_residual" />
+	    </LinearLayout>
+
+	    <LinearLayout
+	        android:layout_width="match_parent"
+	        android:layout_height="wrap_content" >
+
+	        <Button
+	            android:id="@+id/main_button_setlock_cancellimit"
+	            style="?android:attr/buttonStyleSmall"
+	            android:layout_width="wrap_content"
+	            android:layout_height="wrap_content"
+	            android:ems="7"
+	            android:gravity="center"
+	            android:onClick="OnCancelLimit"
+	            android:text="@string/main_button_setlock_cancellimit" />
+
+	        <Button
+	            android:id="@+id/main_button_counter"
+	            style="?android:attr/buttonStyleSmall"
+	            android:layout_width="wrap_content"
+	            android:layout_height="wrap_content"
+	            android:ems="7"
+	            android:gravity="center"
+	            android:onClick="OnCounter"
+	            android:text="@string/main_button_counter" />
+	    </LinearLayout>
+	</LinearLayout>
+
+</LinearLayout>

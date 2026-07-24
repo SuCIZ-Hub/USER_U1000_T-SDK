@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+{% load staticfiles %}
+<head>
+<meta charset="UTF-8">
+<title>登录</title>
+<script src="{% static 'jquery-1.7.1.js' %}" type="text/javascript"></script>
+<script src="{% static 'jquery.validate.js' %}" type="text/javascript"></script>
+<script src="{% static 'jquery.metadata.js' %}" type="text/javascript"></script>
+<script src="{% static 'yz.js' %}" type="text/javascript"></script>
+<script type="text/javascript">
+<!--
+function onLogin () {
+    if ($('#id_username').val () == '') {
+        alert ('请输入用户名！');
+        $('#id_username').focus ();
+        return false;
+    }
+    if ($('#id_password').val () == '') {
+        alert ('请输入密码！');
+        $('#id_password').focus ();
+        return false;
+    }
+    if ($('#id_encrypt').val () == '') {
+        alert ('请输入加密狗值！');
+        $('#id_encrypt').focus ();
+        return false;
+    }
+}
+//-->
+</script>
+</head>
+<body>
+<form name="form_login" method="post" action="." id="form_login">{% csrf_token %}
+<center>
+    <div style="width: 600px; height: 320px; padding: 16px; border: 1px solid gray;">
+        <div style="width: 240px; text-align: left; ">
+            <p>用户名：</p>
+            <p>
+                <input name="{{ form.username.html_name }}" type="text" id="{{ form.username.id_for_label }}" style="height:12px;width:148px;" />
+            </p>
+            <p>密码：</p>
+            <p>
+                <input name="{{ form.password.html_name }}" type="password" id="{{ form.password.id_for_label }}" style="height:13px;width:148px;" />
+            </p>
+            <p>加密狗：</p>
+            <p>
+                <input type="text" id="{{ form.encrypt.id_for_label }}" name="{{ form.encrypt.html_name }}" maxlength="128" style="width: 100%;" />
+            </p>
+            <p>
+                <input type="submit" name="btn_login" value="登录" onclick="return onLogin ();" id="btn_login" />
+                <div style="display:none"><a id="reg" href="{% url 'accounts:accounts_register' %}">注册</a></div>
+            </p>
+        </div>
+    </div>
+</center>
+</form>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<html>
+<body>
+<pre>
+<h1>Build Log</h1>
+<h3>
+--------------------Configuration: 8K_Demo60 - Win32 Release--------------------
+</h3>
+<h3>Command Lines</h3>
+Creating command line "rc.exe /l 0x804 /fo"Release/8K_Demo60.res" /d "NDEBUG" /d "_AFXDLL" "E:\Work\U1000\2014-06-10\USER_U1000\Windows\Samples\U-1000_VC6\8K_Demo60.rc"" 
+Creating temporary file "C:\Users\Joii\AppData\Local\Temp\RSP8894.tmp" with contents
+[
+/nologo /MD /W3 /GX /D "WIN32" /D "NDEBUG" /D "_WINDOWS" /D "_AFXDLL" /D "_MBCS" /FR"Release/" /Fp"Release/8K_Demo60.pch" /Yu"stdafx.h" /Fo"Release/" /Fd"Release/" /FD /c 
+"E:\Work\U1000\2014-06-10\USER_U1000\Windows\Samples\U-1000_VC6\8K_Demo60.cpp"
+"E:\Work\U1000\2014-06-10\USER_U1000\Windows\Samples\U-1000_VC6\8K_Demo60Dlg.cpp"
+"E:\Work\U1000\2014-06-10\USER_U1000\Windows\Samples\U-1000_VC6\DlgHLP.cpp"
+"E:\Work\U1000\2014-06-10\USER_U1000\Windows\Samples\U-1000_VC6\DlgPsd.cpp"
+"E:\Work\U1000\2014-06-10\USER_U1000\Windows\Samples\U-1000_VC6\DlgRW.cpp"
+"E:\Work\U1000\2014-06-10\USER_U1000\Windows\Samples\U-1000_VC6\DlgSet.cpp"
+"E:\Work\U1000\2014-06-10\USER_U1000\Windows\Samples\U-1000_VC6\DlgSetLed.cpp"
+"E:\Work\U1000\2014-06-10\USER_U1000\Windows\Samples\U-1000_VC6\DlgTest.cpp"
+"E:\Work\U1000\2014-06-10\USER_U1000\Windows\Samples\U-1000_VC6\DlgTime.cpp"
+]
+Creating command line "cl.exe @C:\Users\Joii\AppData\Local\Temp\RSP8894.tmp" 
+Creating temporary file "C:\Users\Joii\AppData\Local\Temp\RSP8895.tmp" with contents
+[
+/nologo /MD /W3 /GX /D "WIN32" /D "NDEBUG" /D "_WINDOWS" /D "_AFXDLL" /D "_MBCS" /FR"Release/" /Fp"Release/8K_Demo60.pch" /Yc"stdafx.h" /Fo"Release/" /Fd"Release/" /FD /c 
+"E:\Work\U1000\2014-06-10\USER_U1000\Windows\Samples\U-1000_VC6\StdAfx.cpp"
+]
+Creating command line "cl.exe @C:\Users\Joii\AppData\Local\Temp\RSP8895.tmp" 
+Creating temporary file "C:\Users\Joii\AppData\Local\Temp\RSP8896.tmp" with contents
+[
+cdll8.lib /nologo /subsystem:windows /incremental:no /pdb:"Release/8K_Demo60.pdb" /machine:I386 /out:"Release/8K_Demo60.exe" 
+".\Release\8K_Demo60.obj"
+".\Release\8K_Demo60Dlg.obj"
+".\Release\DlgHLP.obj"
+".\Release\DlgPsd.obj"
+".\Release\DlgRW.obj"
+".\Release\DlgSet.obj"
+".\Release\DlgSetLed.obj"
+".\Release\DlgTest.obj"
+".\Release\DlgTime.obj"
+".\Release\StdAfx.obj"
+".\Release\8K_Demo60.res"
+]
+Creating command line "link.exe @C:\Users\Joii\AppData\Local\Temp\RSP8896.tmp"
+<h3>Output Window</h3>
+Compiling resources...
+Compiling...
+StdAfx.cpp
+Compiling...
+8K_Demo60.cpp
+8K_Demo60Dlg.cpp
+DlgHLP.cpp
+DlgPsd.cpp
+DlgRW.cpp
+DlgSet.cpp
+E:\Work\U1000\2014-06-10\USER_U1000\Windows\Samples\U-1000_VC6\DlgSet.cpp(182) : warning C4101: 'TempTime' : unreferenced local variable
+DlgSetLed.cpp
+E:\Work\U1000\2014-06-10\USER_U1000\Windows\Samples\U-1000_VC6\DlgSetLed.cpp(70) : warning C4244: 'argument' : conversion from 'unsigned long' to 'unsigned short', possible loss of data
+E:\Work\U1000\2014-06-10\USER_U1000\Windows\Samples\U-1000_VC6\DlgSetLed.cpp(70) : warning C4244: 'argument' : conversion from 'unsigned long' to 'unsigned short', possible loss of data
+E:\Work\U1000\2014-06-10\USER_U1000\Windows\Samples\U-1000_VC6\DlgSetLed.cpp(74) : warning C4244: 'argument' : conversion from 'unsigned long' to 'unsigned short', possible loss of data
+E:\Work\U1000\2014-06-10\USER_U1000\Windows\Samples\U-1000_VC6\DlgSetLed.cpp(74) : warning C4244: 'argument' : conversion from 'unsigned long' to 'unsigned short', possible loss of data
+DlgTest.cpp
+DlgTime.cpp
+E:\Work\U1000\2014-06-10\USER_U1000\Windows\Samples\U-1000_VC6\DlgTime.cpp(68) : warning C4101: 'TempTime' : unreferenced local variable
+Generating Code...
+Linking...
+
+
+
+<h3>Results</h3>
+8K_Demo60.exe - 0 error(s), 0 warning(s)
+</pre>
+</body>
+</html>

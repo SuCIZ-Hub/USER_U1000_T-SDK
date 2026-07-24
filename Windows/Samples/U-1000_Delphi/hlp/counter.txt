@@ -1,0 +1,52 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+获取时钟锁还要多少次到期函数:BOOL Counter(In char *pszPsd,
+					In unsigned long uSerial,
+					In unsigned long uMini,
+					In unsigned long uSign,
+					Out unsigned long *uCount);
+*** 功能说明：获取时钟锁还要多少次到期。
+***
+*** 参数说明：
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值，如果pszPsd是管理密码，该值可为任意值。
+*** uSign	：到期时是否弹出窗口提示，为弹出，为不弹。
+***	uCount	：出参，用来获取时钟锁还有多少次到期。
+***
+*** 返回值：
+*** 该函数的返回值如果为非0则函数成功执行，如果为0，则参考错误号列表
+
+*********************************************************************
+Delphi声明及代码示例
+*********************************************************************
+Function Counter(pszPsd:PChar ;uSerial:LongInt ;uMini:LongInt ;uSign:LongInt;uCount:PLongInt):Boolean; stdcall;external 'cdll8.dll';
+************************************************
+var
+    lockdata,mini:longint;
+    randnum,randShield,randLock32:longint;
+    pszPsd:PChar;
+    tag:integer;
+    count:longint;
+    Serial:longint;
+    ret:Boolean;
+    {实现测试函数}
+begin
+
+    ListBox_display.Clear;
+    ListBox_display.Items.Add('测试限时限次功能');
+    pszPsd:=PChar(Edit_pwd.Text);
+    mini:=StrToInt(Edit_mini.Text);
+    Serial:=StrToInt(Edit_serial.Text);
+    tag:=StrToInt(Edit26.Text);
+    ret:= Counter(pszPsd,Serial,mini,tag,@count);
+    if ret then
+    begin
+    ListBox_display.Items.Add('剩余次数为：'+IntToStr(count));
+    end
+    else
+    	begin
+    	ListBox_display.Items.Add('错误编码： ');
+      ListBox_display.Items.Add(IntToStr(LYFGetLastErr()));
+    end

@@ -1,0 +1,90 @@
+**********************************************
+函数API说明
+**********************************************
+校验加密锁的函数：
+程序端：unsigned long ShieldPC(unsigned long uRandomNum,
+			unsigned short int uKey1,
+			unsigned short int uKey2,
+			unsigned short int uKey3,
+			unsigned short int uKey4);
+*** 功能说明：
+***		此函数根据输入的参数返回一个无符号的位整数。与Lock32_Function()
+***		的返回值相比较，如果两个返回值相等则说明时钟锁能够正常工作。
+***
+*** 参数说明：
+***		uRandomNum	：位随机数。
+***		uKey1		：位的Key值，需要与加密锁的对应值相等0-65535
+***		uKey2		：位的Key值，需要与加密锁的对应值相等0-65535
+***		uKey3		：位的Key值，需要与加密锁的对应值相等0-65535
+***		uKey4		：位的Key值，需要与加密锁的对应值相等0-65535
+***
+*** 返回值：
+***		该函数返回一个位无符号整形值。
+
+
+加密锁端：BOOL  Lock32_Function(unsigned long uRandomNum,
+				unsigned long *puRet,
+				unsigned long uSerial);
+*** 功能说明：此函数根据输入的参数，通过时钟锁的运算，返回一个无符号的位整数。
+*** 与ShieldPC()的返回值相比较，如果两个返回值相等则说明时钟锁能够正常工作。
+***
+*** 参数说明：
+*** uRandomNum：随机数,32位无符号整数。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的
+		第一个类似时钟锁的设备。
+*** 
+*** 返回值：
+*** 该函数返回一个位无符号整形值。
+
+*********************************************************************
+VC声明及代码示例(详见LOCK.h)
+*********************************************************************
+#define LYFEXP		__declspec(dllimport)
+
+#define In			 	// 输入参数
+#define Out			 	// 输出参数
+
+#define CALLAPI __stdcall
+LYFEXP  unsigned long CALLAPI ShieldPC(	In unsigned long uRandomNum,
+					In unsigned short int uKey1,
+					In unsigned short int uKey2,
+					In unsigned short int uKey3,
+					In unsigned short int uKey4);
+
+LYFEXP  BOOL CALLAPI Lock32_Function(In unsigned long uRandomNum,
+				Out unsigned long *puRet,
+				In unsigned long uSerial);
+        {//算法具体实现请参看程序源码}
+************************************************
+        unsigned long	x = 0,
+			lock = 0,
+			shield = 0;
+
+	srand(clock());
+
+	m_dwRand = rand() * 65535 + rand() * 32761 + rand() * 256 + rand() * 128;
+
+	if (!Lock32_Function(m_dwRand, &lock, m_dwSerial))
+	{
+		m_strDisplay.Format("Lock32_Function失败!,错误码:%08x", LYFGetLastErr());
+		this->m_strRet.Format("函数调用失败"); 
+		GetParent()->GetParent()->UpdateData(false);
+		UpdateData(false);
+		return;
+	}
+
+	m_dwLF32 = lock;
+
+	shield = ShieldPC(m_dwRand, (unsigned short)m_dwKey1, (unsigned short)m_dwKey2, (unsigned short)m_dwKey3, (unsigned short)m_dwKey4);
+	m_dwSPC = shield;
+
+	if (lock == shield)
+	{
+		this->m_strRet = "测试成功";
+		m_strDisplay.Format("测试加密狗\r\n随机数：%lu\r\nLock32_Function：%lu\r\nshieldPC：%lu\r\n加密狗正常",x,lock,shield);
+	}
+	else
+	{
+		m_strRet = "测试失败！";
+		m_strDisplay.Format("测试加密狗\r\n随机数：%lu\r\nLock32_Function：%lu\r\nshieldPC：%lu\r\nkey测试失败",x,lock,shield);
+	}

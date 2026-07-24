@@ -1,0 +1,127 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+设置次限函数：BOOL SetLock(unsigned long uFunction,
+			   unsigned long *puParam,
+			   unsigned long uParam,
+			   char *pszParam,
+			   char *pszPsd,
+			   unsigned long uSerial,
+			   unsigned long uMini);
+*** 功能号:uFunction = 1 时：设置时钟锁期限，类型为计次
+*** uFun	：= 1
+*** puParam	：要设置期限的次数
+*** uParam	：忽略
+*** pszParam：期限密码
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值；如果pszPsd是管理密码，该值忽略。
+***----------------------------------------------------------------------------
+
+***----------------------------------------------------------------------------
+*** 功能号:uFunction = 2 时：设置时钟锁期限，类型为计时类型，时钟锁可以有效使用时间为特定的分钟数
+*** uFun	：= 2
+*** puParam	：要设置期限的分钟数
+*** uParam	：忽略
+*** pszParam：期限密码
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值；如果pszPsd是管理密码，该值忽略。
+***----------------------------------------------------------------------------
+
+***----------------------------------------------------------------------------
+*** 功能号:uFunction = 3 时：设置时钟锁期限，类型为计时类型，时钟锁可以有效使用至固定的某个时间
+*** uFun	：= 3
+*** puParam	：要设置期限的起始时间
+*** uParam	：要设置期限的结束时间
+*** pszParam：期限密码
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值；如果pszPsd是管理密码，该值忽略。
+
+*********************************************************************
+Delphi声明及代码示例
+*********************************************************************
+Function SetLock(uFunction:LongInt;puParam:PLongInt;uParam:LongInt;pszParam:PChar;pszPsd:PChar;uSerial:LongInt;mini:longint):Boolean;stdcall;external 'cdll8.dll';
+************************************************
+var
+    functioncode:LongInt;
+    mini,Serial:LongInt;
+    puParam:LongInt;
+    uParam:LongInt;
+    pszParam:PChar;
+    pszPsd:PChar;
+    str,str1:string;
+    settime,settime1:TDateTime;
+    timelimit,_second:LongInt;
+    timeR:LongInt;
+    timeL:LongInt;
+    ret:Boolean;
+    tt: LongWord;
+    tt1:  LongWord;
+    min_year,min_month,min_day,min_hour,min_minter,min_second,max_year,max_month,max_day,max_hour,max_minter,max_second:Integer;
+begin
+
+    listbox_display.Clear;
+    ListBox_display.Items.Add('设置使用期限');
+    pszPsd:=PChar(Edit_pwd.Text);
+    mini:=StrToInt(Edit_mini.Text);
+    Serial:=StrToInt(Edit_serial.Text);
+    puParam:= StrToInt(Edit8.Text) ;
+    uParam:=0;
+    pszParam:= PChar(Edit24.Text) ;
+    if Form1.RadioButton2.Checked =true then
+    begin
+      functioncode:=1; //限次
+      ret:=SetLock(functioncode, @puParam,uParam, pszParam, pszPsd,Serial,mini);
+      end
+    else if Form1.RadioButton1.Checked =true then
+    begin
+      functioncode:=2;
+      ret:=SetLock(functioncode, @puParam,uParam, pszParam, pszPsd,Serial,mini);
+      end
+    else  if Form1.RadioButton4.Checked =true then
+    begin
+      min_year:=StrToInt(Edit9.Text);
+      min_month:=StrToInt(Edit10.Text);
+      min_day:=StrToInt(Edit11.Text);
+      min_hour:=StrToInt(Edit12.Text);
+      min_minter:=StrToInt(Edit13.Text);
+      min_second:=StrToInt(Edit14.Text);
+      max_year:=StrToInt(Edit6.Text);
+      max_month:=StrToInt(Edit15.Text);
+      max_day:=StrToInt(Edit17.Text);
+      max_hour:=StrToInt(Edit18.Text);
+      max_minter:=StrToInt(Edit19.Text);
+      max_second:=StrToInt(Edit22.Text);
+      str:=inttostr(min_year)+'-'+inttostr(min_month)+'-'+inttostr(min_day)+' '+inttostr(min_hour)+':'+inttostr(min_minter)+':'+inttostr(min_second);
+     //MessageBox(0,Pchar(str), '设置错误', MB_OK);
+     settime:=StrToDateTime(str);
+       puParam:=SecondsBetween (settime,strtodatetime('1970-01-01 08:00:00'));
+      str1:=inttostr(max_year)+'-'+inttostr(max_month)+'-'+inttostr(max_day)+' '+inttostr(max_hour)+':'+inttostr(max_minter)+':'+inttostr(max_second);
+      //MessageBox(0,Pchar(str1), '设置错误', MB_OK);
+      settime1:=StrToDateTime(str1);
+
+      uParam :=SecondsBetween (settime1,strtodatetime('1970-01-01 08:00:00'));
+      str:=  IntToStr(puParam)+'    '+IntToStr(uParam);
+      //MessageBox(0,Pchar(str), '设置错误', MB_OK);
+
+      functioncode:=3;
+      ret:=SetLock(functioncode, @puParam ,uParam, pszParam, pszPsd,Serial,mini);
+      end
+    else
+      begin
+  	  MessageBox(0,'没有进行限时、限次选择,无法设置计时、计次功能。', '设置错误', MB_OK);
+  	  Exit
+	    end;
+
+    if ret then
+    begin
+        listbox_display.Items.Add('期限设置成功');
+        end
+    else
+      begin
+      listbox_display.Items.Add('期限设置错误，错误编码：');
+      ListBox_display.Items.Add(IntToStr(LYFGetLastErr()));
+      exit;
+      end

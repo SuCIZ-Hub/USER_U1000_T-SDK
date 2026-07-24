@@ -1,0 +1,137 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+设置次限函数：BOOL SetLock(unsigned long uFunction,
+			   unsigned long *puParam,
+			   unsigned long uParam,
+			   char *pszParam,
+			   char *pszPsd,
+			   unsigned long uSerial,
+			   unsigned long uMini);
+*** 功能号:uFunction = 1 时：设置时钟锁期限，类型为计次
+*** uFun	：= 1
+*** puParam	：要设置期限的次数
+*** uParam	：忽略
+*** pszParam：期限密码
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值；如果pszPsd是管理密码，该值忽略。
+***----------------------------------------------------------------------------
+
+***----------------------------------------------------------------------------
+*** 功能号:uFunction = 2 时：设置时钟锁期限，类型为计时类型，时钟锁可以有效使用时间为特定的分钟数
+*** uFun	：= 2
+*** puParam	：要设置期限的分钟数
+*** uParam	：忽略
+*** pszParam：期限密码
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值；如果pszPsd是管理密码，该值忽略。
+***----------------------------------------------------------------------------
+
+***----------------------------------------------------------------------------
+*** 功能号:uFunction = 3 时：设置时钟锁期限，类型为计时类型，时钟锁可以有效使用至固定的某个时间
+*** uFun	：= 3
+*** puParam	：要设置期限的起始时间
+*** uParam	：要设置期限的结束时间
+*** pszParam：期限密码
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值；如果pszPsd是管理密码，该值忽略。
+
+*********************************************************************
+PB声明及代码示例
+*********************************************************************
+        Function integer  SetLock(integer Func,ref unsignedlong param,unsignedlong ling,string passw,
+	string password,unsignedlong Serial,unsignedlong mini) Library "cdll8.dll" alias for "SetLock;Ansi"
+************************************************
+        integer functioncode,ret
+	unsignedlong Serial,mini,value,countertype
+	string pass,qxm
+
+	qxm=sle_qxm.text
+	countertype=9
+	pass=sle_pass.text
+	Serial=long(sle_Serial.text)
+	mini=long(sle_mini.text)
+
+	lb_display.reset()
+	lb_display.additem("设置期限")
+
+	if rb_1.checked then
+		countertype=2//限时
+		rb_2.checked = false
+		rb_3.checked = false
+	
+	elseif rb_2.checked then
+		countertype=1//限次
+		rb_1.checked = false
+		rb_3.checked = false
+	
+	elseif rb_3.checked then
+		countertype=3//最终期限
+		rb_1.checked = false
+		rb_2.checked = false
+	
+	end if
+
+	if countertype=9 then
+		lb_display.additem("没有选择期限类型，请选择后重设！")
+		return 
+	end if
+
+	functioncode=5
+	ret =  SetLock(functioncode,countertype,0,"",pass,Serial,mini)//设置限制类型
+	value=long(sle_counter.text)
+
+	if countertype = 1 then
+		functioncode = 1
+		ret = SetLock(functioncode,value,0,qxm,pass,Serial,mini)//限次
+	if ret <> 0 then
+		lb_display.additem(string(value) + "次")
+	end if
+	
+	elseif countertype = 2 then
+		functioncode = 2
+		ret = SetLock(functioncode,value,0,qxm,pass,Serial,mini)//限时
+		if ret <> 0 then
+		lb_display.additem(string(value) + "分")
+	end if
+	
+	elseif countertype=3 then
+		functioncode=3
+		integer year,mon,day,hour,min,sec
+		unsignedlong timeret,timeY,timeZ,nowTime
+	
+		year     = integer(sle_year.text)
+		mon     = integer(sle_month.text)
+		day	  = integer(sle_day.text)
+		hour	  = integer(sle_hour.text)
+		min      = integer(sle_minute.text)
+		sec	  = integer(sle_second.text)
+	
+		mon -= 2//获取从1970年1月1日8时0分0 秒算起到最终期限的秒数
+		if (0 >= mon ) then/* 1..12 -> 11,12,1..10 */
+			mon += 12
+			year -= 1
+		end if
+		timeY = year/4 - year/100 + year/400
+		timeZ = 367*mon/12 + day
+		timeret = ((((timeY + timeZ) +year*365 - 719499)*24 + hour )*60 + min )*60 + sec - 28800
+	
+		ret = ReadTime(nowTime,pass,Serial,mini)
+	
+		ret = SetLock(functioncode,nowTime,timeret,qxm,pass,Serial,mini)//限时最终期限
+		if (timeret > nowTime) then
+			timeret = (timeret -nowTime)/60
+			lb_display.additem(string(timeret) + "分")
+		else
+			lb_display.additem("期限设置失败，最终期限不能小于当前时间")
+			return
+	end if
+	end if
+	if ret<>0 then
+		lb_display.additem("期限设置成功")
+	else
+		lb_display.additem(checkerror(ret))
+	end if

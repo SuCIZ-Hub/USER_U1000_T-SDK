@@ -1,0 +1,71 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+获取序列号函数:BOOL SetLock(unsigned long uFunction,
+			   unsigned long *puParam,
+			   unsigned long uParam,
+			   char *pszParam,
+			   char *pszPsd,
+			   unsigned long uSerial,
+			   unsigned long uMini);
+
+*** 功能号:uFunction = 8 时：获取时钟锁的序列号
+*** uFun	：= 8
+*** puParam	：返回时钟锁的序列号
+*** uParam	：忽略
+*** pszParam：忽略
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值；如果pszPsd是管理密码，该值忽略。
+***----------------------------------------------------------------------------
+*** 返回值：
+*** 该函数的返回值如果为非0则函数成功执行，如果为0，则参考错误号列表。LYFGetLastError()
+    返回错误号。
+
+*********************************************************************
+CB声明及代码示例(详见LOCK.h)
+*********************************************************************
+#define LYFEXP		__declspec(dllimport)
+#endif // __LYF_CDLL8__
+
+#define In			 	// 输入参数
+#define Out			 	// 输出参数
+#define CALLAPI __stdcall
+
+LYFEXP  BOOL CALLAPI SetLock(In unsigned long uFunction,
+			In Out unsigned long *puParam,
+			In unsigned long uParam,
+			In char *pszParam,
+			In char *pszPsd,
+			In unsigned long uSerial,
+			In unsigned long uMini);
+************************************************
+        unsigned long SerialNumber,Serial,Mini;
+        int ret,functioncode;
+        char* password;
+        AnsiString strPsd;
+
+        InitData();
+        SerialNumber = 0;
+        functioncode = 8;
+
+        strPsd   = Edit_Psd->Text.c_str();
+        password = strPsd.c_str();
+        Serial   = Edit_SN->Text.ToInt();
+        Mini     = Edit_Mini->Text.ToInt();
+
+        ret = InitiateLock(SerialNumber);//初始化加密锁
+        functioncode=8;
+        ret = SetLock(functioncode, &SerialNumber, 0, "",password , Serial, Mini);//获取加密锁序列号
+        if(0 == ret)
+        {
+                AnsiString strRet;
+                ret = LYFGetLastErr();
+                strRet = IntToHex(ret,2);
+                Memo_Out->Text = "读取序列号失败，错误码：0x"+strRet;
+        }
+        else
+        {       AnsiString strSn;
+                strSn = String(SerialNumber);
+                Memo_Out->Text = "获取加密锁序列号："+strSn;
+        }

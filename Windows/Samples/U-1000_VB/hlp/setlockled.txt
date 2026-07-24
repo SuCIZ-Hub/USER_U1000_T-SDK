@@ -1,0 +1,58 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+LYFEXP BOOL CALLAPI SetLedTime(In unsigned short Led_on , 
+		In unsigned short Led_Time, 
+		In unsigned char flag, 
+		In const char* password, 
+		In unsigned long uSerial,
+		In unsigned long uMini);
+/************************************************************************/
+/* Led_On,设置一个Led的亮灭周期中，Led灯点亮的时间，单位为50ms
+/* Led_Time, 设置一个Led灯的亮灭周期，单位为50ms
+/* 说明：Led_On不能大于Led_Time,否则会返回参数错误
+/* Led_On可以等于Led_Time,此时，灯常亮
+/* flag为0时，忽略密码，此时password参数必须为空，
+/*            函数调用成功会临时改变Led的亮灭周期
+/* flag为1时，会验证密码
+/*            若密码错误，会设置失败
+/*			  若密码验证完成，会永久改变Led灯的亮灭周期
+/************************************************************************/
+
+*********************************************************************
+VB声明及代码示例
+*********************************************************************
+    	Declare Function SetLedTime Lib "cdll8.dll" (ByVal Led_on As Long, 
+	ByVal Led_Time As Long, ByVal flag As Long, ByVal password As String, 
+	ByVal uSerial As Long, ByVal mini As Long) As Boolean
+
+
+        {//算法具体实现请参看程序源码}
+************************************************
+    Dim LedOn As Long
+    Dim LedTime As Long
+    Dim ret As Boolean
+    Dim strPwd As String
+    Dim Serial As Long
+    Dim min As Long
+    
+    If Check2.Value = Checked Then
+        strFileName = "..//hlp//setlockled.txt"
+        FormHLP.Show
+        Exit Sub
+    End If
+    
+    LedOn = CLng(Text15.Text)
+    LedTime = CLng(Text18.Text)
+    
+    If Check3.Value = Checked Then
+        ret = SetLedTime(LedOn, LedTime, 1, Text13.Text, 0, 0)
+    Else
+        ret = SetLedTime(LedOn, LedTime, 0, strPwd, 0, 0)
+    End If
+    
+    If ret <> 0 Then
+        Text30.Text = "设置Led成功"
+    Else
+        Text30.Text = "设置Led失败"
+    End If

@@ -1,0 +1,55 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+查询剩余函数：BOOL SetLock(unsigned long uFunction,
+			   unsigned long *puParam,
+			   unsigned long uParam,
+			   char *pszParam,
+			   char *pszPsd,
+			   unsigned long uSerial,
+			   unsigned long uMini);
+*** 功能号:uFunction = 0 时：函数返回时钟锁剩余的使用次数/时间
+*** uFun	：= 0
+*** puParam	：返回剩余次数/分钟
+*** uParam	：忽略
+*** pszParam：忽略
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值；如果pszPsd是管理密码，该值忽略。
+
+*********************************************************************
+Delphi声明及代码示例
+*********************************************************************
+Function SetLock(uFunction:LongInt;puParam:PLongInt;uParam:LongInt;pszParam:PChar;pszPsd:PChar;uSerial:LongInt;mini:longint):Boolean;stdcall;external 'cdll8.dll';
+************************************************
+var
+    functioncode :LongInt;
+    puParam:LongInt;
+    uParam:LongInt;
+    pszParam:PChar;
+    pszPsd:PChar;
+    returnVal : integer;
+    tempstr:string;
+    tempchar:string;
+    mini:longint;
+    Serial:longint;
+    ret:Boolean;
+begin
+
+    ListBox_display.Clear;
+    ListBox_display.Items.Add('查询剩余');
+    functioncode :=0;
+    pszParam:='';
+    pszPsd :=PChar(Edit_pwd.Text);
+    mini:=StrToInt(Edit_mini.Text);
+    Serial:=StrToInt(Edit_serial.Text);
+    ret:=SetLock(functioncode, @puParam,uParam, pszParam, pszPsd,Serial,mini);
+    if ret then
+    begin
+      listbox_display.Items.Add('剩余期限为'+IntToStr(puParam));
+    end
+    else
+    begin
+      listbox_display.Items.Add('查询剩余期限错误，错误代码为;');
+       listbox_display.Items.Add(IntToStr(LYFGetLastErr()));
+    end

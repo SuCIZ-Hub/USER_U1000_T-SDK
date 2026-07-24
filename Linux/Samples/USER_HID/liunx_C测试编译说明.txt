@@ -1,0 +1,12 @@
+C测试代码编译命令：
+1 su root  
+
+2 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:.   //把当前目录加入到dll寻找目录
+  sudo ldconfig
+
+3 gcc test_v2.c -L. -ltdog -o test_v2
+
+4 ./test_v2   //插上加密狗运行测试
+
+运行时候，如果提示缺少libusb-0.1.so.4的库，需要通过命令sudo apt-get install libusb-0.1-4安装一下（有的linux版本找不到0.1-4这个包，则可以直接sudo apt-get install libusb试试）。
+

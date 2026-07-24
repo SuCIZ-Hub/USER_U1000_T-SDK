@@ -1,0 +1,47 @@
+**********************************************
+函数API说明
+**********************************************
+读取加密锁时间函数：
+BOOL ReadTime(time_t *ptTime,
+	      char *pszPsd,
+	      unsigned long uSerial,
+	      unsigned long uMini);
+
+*** 功能说明：此函数取得时钟锁的当前时间。
+***
+*** 参数说明：
+*** ptTime	：该参数以time_t的形式表示；其值是从UTC时间年月日:00:00到当前时刻的秒数。
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值，如果pszPsd是管理密码，该值可为任意值。
+***
+*** 返回值：
+*** 该函数的返回值如果为非0则函数成功执行
+
+
+*********************************************************************
+VB声明及代码示例
+*********************************************************************
+    Declare Function ReadTime Lib "cdll8.dll" (ByRef lockdata As Long, 
+    ByVal password As String, ByVal SerialOk As Long, ByVal mini As Long) As Boolean
+        {//算法具体实现请参看程序源码}
+************************************************
+    Dim rtime As Long, pwd As String, mini As Long, retval As Boolean
+    Dim dd As Date
+
+    Text30.Text = ""
+    DisStr = "读取加密狗当前时间"
+    rtime = "0000000000000000000"
+    pwd = Text13.Text
+    mini = CLng(Text14.Text)
+    SerialOk = CLng(Text9.Text)
+
+    retval = ReadTime(rtime, pwd, SerialOk, mini)
+    If retval Then
+        dd = DateAdd("s", rtime + 28800, #1/1/1970#)
+        DisStr = DisStr + vbNewLine + "加密狗时间：" + CStr(dd)
+        Text30.Text = DisStr
+    Else
+        DisStr = DisStr + vbNewLine + "读取错误" + LYFGetLastErr()
+        Text30.Text = DisStr
+    End If

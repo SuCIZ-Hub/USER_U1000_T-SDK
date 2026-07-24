@@ -1,0 +1,110 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+获取时钟锁还要多少次到期函数:BOOL Counter(In char *pszPsd,
+					In unsigned long uSerial,
+					In unsigned long uMini,
+					In unsigned long uSign,
+					Out unsigned long *uCount);
+*** 功能说明：获取时钟锁还要多少次到期。
+***
+*** 参数说明：
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值，如果pszPsd是管理密码，该值可为任意值。
+*** uSign	：到期时是否弹出窗口提示，为弹出，为不弹。
+***	uCount	：出参，用来获取时钟锁还有多少次到期。
+***
+*** 返回值：
+*** 该函数的返回值如果为非0则函数成功执行，如果为0，则参考错误号列表。LYFGetLastError()返回错误号。
+
+*********************************************************************
+CB声明及代码示例(详见LOCK.h)
+*********************************************************************
+#define LYFEXP	__declspec(dllimport)
+
+#define In			 	// 输入参数
+#define Out			 	// 输出参数
+
+#define CALLAPI __stdcall
+
+LYFEXP  BOOL CALLAPI Counter(In char *pszPsd,
+			In unsigned long uSerial,
+			In unsigned long uMini,
+			In unsigned long uSign,
+			Out unsigned long *uCount);
+************************************************
+        unsigned long LockData = 0;
+        unsigned long randnum,randLock32,randShield,type,tmp;
+        int key1,key2,key3,key4,index;
+        AnsiString str,tempStr;
+        char tempchar[20] = {0};
+        char fromLock[50],LockAndPc[100]=" ";
+
+        if (CheckBox4->Checked)
+	{
+		Counter(password,Serial,Mini,1, &LockData);
+	}else
+	{
+		Counter(password,Serial,Mini,0, &LockData);
+	}
+
+        //产生随机数
+        key1 = StrToInt(Edit_key1->Text);
+        key2 = StrToInt(Edit_key2->Text);
+        key3 = StrToInt(Edit_key3->Text);
+        key4 = StrToInt(Edit_key4->Text);
+        Randomize;
+
+        randnum = rand()*65535+200;
+        str = "随机数："+IntToStr(randnum);
+        Serial = Edit_SN->Text.ToInt();
+
+        //加密锁内部函数
+        //ret = InitiateLock(Serial); 初始化加密锁
+        ret = Lock32_Function(randnum,&randLock32,Serial);
+        str = "Lock32_Function："+IntToStr(randLock32);
+
+        //程序函数
+        randShield = ShieldPC(randnum,key1,key2,key3,key4);
+        str = "shieldpc:"+ IntToStr(randShield);
+
+        if (randLock32 == randShield )
+        {
+                str = "加密锁校验正确！";
+        }
+        else
+	{
+                ret = LYFGetLastErr();
+		Memo_Out->Text = "错误编码0x"+IntToHex(ret,2);
+                return;
+	}
+        ret = SetLock(6, &type, 0, "", password,Serial,Mini);//获取期限类型
+        ret = SetLock(0, &tmp, 0, "", password, Serial, Mini);
+        if(((long)tmp)==-1)
+		itoa(tmp,tempchar,10);
+	else
+	        //_itoa(tmp, tempchar, 10);
+	        ultoa(tmp,tempchar,10);
+        int m_nCounter = type;
+
+        if(m_nCounter == LIMIT_TYPE_LENGTH)
+        {
+                tempStr = "在本期限内剩余时间";
+                tempStr += tempchar;
+                tempStr += "分钟";
+        }
+        else if(m_nCounter == LIMIT_TYPE_COUNT)
+        {
+                tempStr = "在本期限内剩余次数为";
+                tempStr += tempchar;
+                tempStr += "次";
+        }
+        else if(m_nCounter == LIMIT_TYPE_QUANTUM)
+        {
+                tempStr = "在本期限内剩时间";
+                tempStr += tempchar;
+                tempStr += "分";
+        }else
+                tempStr="没有进行限时限次选择！";
+         Memo_Out->Text = "测试加密狗\r\n随机数：" + IntToStr(randnum) + "\r\nshieldPC：" + IntToStr(randShield)+ "\r\nLock32_Function：" + IntToStr(randLock32)+ "\r\n加密锁正常\r\n" + tempStr;

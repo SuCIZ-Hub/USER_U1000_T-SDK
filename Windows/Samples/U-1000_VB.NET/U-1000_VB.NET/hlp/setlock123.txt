@@ -1,0 +1,95 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+设置次限函数：BOOL SetLock(unsigned long uFunction,
+			   unsigned long *puParam,
+			   unsigned long uParam,
+			   char *pszParam,
+			   char *pszPsd,
+			   unsigned long uSerial,
+			   unsigned long uMini);
+*** 功能号:uFunction = 1 时：设置时钟锁期限，类型为计次
+*** uFun	：= 1
+*** puParam	：要设置期限的次数
+*** uParam	：忽略
+*** pszParam：期限密码
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值；如果pszPsd是管理密码，该值忽略。
+***----------------------------------------------------------------------------
+
+***----------------------------------------------------------------------------
+*** 功能号:uFunction = 2 时：设置时钟锁期限，类型为计时类型，时钟锁可以有效使用时间为特定的分钟数
+*** uFun	：= 2
+*** puParam	：要设置期限的分钟数
+*** uParam	：忽略
+*** pszParam：期限密码
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值；如果pszPsd是管理密码，该值忽略。
+***----------------------------------------------------------------------------
+
+***----------------------------------------------------------------------------
+*** 功能号:uFunction = 3 时：设置时钟锁期限，类型为计时类型，时钟锁可以有效使用至固定的某个时间
+*** uFun	：= 3
+*** puParam	：要设置期限的起始时间
+*** uParam	：要设置期限的结束时间
+*** pszParam：期限密码
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值；如果pszPsd是管理密码，该值忽略。
+
+*********************************************************************
+VB.NET声明及代码示例
+*********************************************************************
+	Declare Function SetLock Lib "cdll8.dll" (ByVal uFunction As Int32, ByRef puParam As Int32, ByVal uParam As Int32, ByVal pszParam As String, ByVal            pszPsd As String, ByVal uSerial As Int32, ByVal Umini As Int32) As Int32
+************************************************
+        Dim functioncode, ret, limittime, CounterNum, Serial, mini As Int32
+        Dim str As String
+
+        mini = Convert.ToUInt32(textBox_mini.Text)
+        Serial = Convert.ToUInt32(TextBox_Serial.Text)
+        CounterNum = Convert.ToUInt32(textBox_Counter_Time.Text)
+        limittime = RadioCheck()
+        ListBox1.Items.Clear()
+        If (limittime = 5) Then
+            ListBox1.Items.Add("没有选择限时 限次或最终时间功能，请选择后设置！")
+            Return
+        Else
+
+            functioncode = 5
+            'ret = SetLock(functioncode, limittime, 0, "", textBox_password.Text, Serial, mini)
+        End If
+        If (limittime = 1) Then
+            ret = SetLock(limittime, CounterNum, 0, textBox_qxm.Text, textBox_password.Text, Serial, mini)
+        ElseIf (limittime = 2) Then
+            ret = SetLock(limittime, CounterNum, 0, textBox_qxm.Text, textBox_password.Text, Serial, mini)
+        ElseIf (limittime = 3) Then
+            functioncode = 3
+            Dim time As DateTime
+            Dim NowTime As Integer, LimiTime As Integer
+
+            NowTime = ReadDogTime() '获取从1970年1月1日上午8点到现在时间的秒数
+
+            time = Convert.ToDateTime(dateTimePicker1.Value)
+
+            LimiTime = DateDiff("s", #1/1/1970#, time)
+            LimiTime -= 28800 '获取从1970年1月1日上午8点到最终时间的秒数
+            CounterNum = LimiTime - NowTime
+            If (CounterNum > 0) Then
+                ret = SetLock(functioncode, NowTime, LimiTime, textBox_qxm.Text, textBox_password.Text, Serial, mini)
+            Else
+                str = "设置的最终时间不得小于加密狗当前时间"
+                ListBox1.Items.Add("设置的最终时间不得小于加密狗当前时间")
+                'MessageBox.Show(str, "错误提示", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                Return
+            End If
+
+        End If
+        If (ret <> 0) Then
+            ListBox1.Items.Add("期限设置成功！")
+        Else
+            ListBox1.Items.Add("期限设置失败,错误码为" + Convert.ToString(ret) + "原因可能是：")
+            Checkerror(ret)
+        End If
+        ListBox1.Items.Add("")

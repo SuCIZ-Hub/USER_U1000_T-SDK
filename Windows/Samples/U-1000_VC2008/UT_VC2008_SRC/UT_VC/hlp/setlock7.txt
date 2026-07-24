@@ -1,0 +1,72 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+修改密码函数：BOOL SetLock(unsigned long uFunction,
+			   unsigned long *puParam,
+			   unsigned long uParam,
+			   char *pszParam,
+			   char *pszPsd,
+			   unsigned long uSerial,
+			   unsigned long uMini);
+
+*** 功能号:uFunction = 7 时：设置管理密码
+*** uFun	：= 7
+*** puParam	：忽略
+*** uParam	：忽略
+*** pszParam：指向要设置的密码字符串的指针，密码长度最长为个英文字母、数字、特殊符号、等字符。
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值；如果pszPsd是管理密码，该值忽略。
+
+*********************************************************************
+VC声明及代码示例(详见lock.h)
+*********************************************************************
+#define LYFEXP	__declspec(dllimport)
+
+#define In			 	// 输入参数
+#define Out			 	// 输出参数
+
+#define CALLAPI __stdcall
+
+LYFEXP  BOOL CALLAPI SetLock(In unsigned long uFunction,
+			In Out unsigned long *puParam,
+			In unsigned long uParam,
+			In char *pszParam,
+			In char *pszPsd,
+			In unsigned long uSerial,
+			In unsigned long uMini);
+************************************************
+        UINT functionCode = 7;
+	ULONG tmp = 0;
+
+	CString errcode;
+
+	m_newpass.Trim();
+	if (m_newpass.IsEmpty())
+	{
+		MessageBox("新密码不能为空，请重新输入新密码！","提示信息",MB_OK);
+		return ;
+	}
+	if (m_newpass != m_cofnewpass)
+	{
+		MessageBox("新密码与确认新密码输入不一致，请重新输入！","提示信息",MB_OK);
+		return ;
+	}
+
+	char *passw = (LPTSTR)(LPCTSTR)m_newpass;
+	char* authority = (LPTSTR)(LPCTSTR)m_oldpass;
+
+	if (MessageBox("重要提示：\n请牢记修改后的新密码，否则将无法使用密码相关功能。\n确定更改新密码？","确认信息",MB_YESNO|MB_ICONWARNING)==IDNO)
+	{
+		return ;
+	}
+	BOOL retVal = SetLock(functionCode, &tmp, tmp, passw, authority, m_nSerial, m_nMini);
+	if( retVal)
+	{
+		m_strDisplay.Format("更改密码\r\n更改密码成功\r\n新密码为：%s",m_newpass);
+	}
+	else
+	{
+		errcode.Format("更改密码错误，错误码：0x%0x",LYFGetLastErr());
+		m_strDisplay="更改密码\r\n"+errcode;
+	}

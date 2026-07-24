@@ -1,0 +1,73 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+修改密码函数：BOOL SetLock(unsigned long uFunction,
+			   unsigned long *puParam,
+			   unsigned long uParam,
+			   char *pszParam,
+			   char *pszPsd,
+			   unsigned long uSerial,
+			   unsigned long uMini);
+
+*** 功能号:uFunction = 7 时：设置管理密码
+*** uFun	：= 7
+*** puParam	：忽略
+*** uParam	：忽略
+*** pszParam：指向要设置的密码字符串的指针，密码长度最长为个英文字母、数字、特殊符号、等字符。
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值；如果pszPsd是管理密码，该值忽略。
+
+*********************************************************************
+Delphi声明及代码示例
+*********************************************************************
+Function SetLock(uFunction:LongInt;puParam:PLongInt;uParam:LongInt;pszParam:PChar;pszPsd:PChar;uSerial:LongInt;mini:longint):Boolean;stdcall;external 'cdll8.dll';
+************************************************
+var
+    puParam:LongInt;
+    uParam:LongInt;
+    passw:PChar;//声明新密码变量
+    password:PChar;
+    functioncode:LongInt;
+    retval:Boolean;
+    mini:longint;
+    Serial:longint;
+begin
+
+    listbox_display.Clear;
+    listbox_display.Items.Add('更改加密狗密码');
+    uParam:=0;
+    password:=PChar(Edit20.Text);
+    functioncode:=7;
+    passw:=PChar(Edit21.Text);
+    Serial:=StrToInt(Edit_Serial.Text);
+    mini:=StrToInt(Edit_mini.Text);
+    if edit21.Text='' then
+    begin
+    MessageBox(0,'新密码不能为空', '提示信息', MB_ICONQUESTION+MB_OK) ;
+    exit
+    end
+    else if edit21.Text<>edit5.Text then
+    begin
+    MessageBox(0,'新密码和确认新密码不一致，请重新输入', '提示信息', MB_ICONQUESTION+MB_OK);
+    exit
+    end;
+    if MessageBox(0,'重要提示：'#13'请牢记修改后的新密码，否则将无法使用密码相关功能。'#13'确定更改新密码？', '提示信息',MB_ICONWARNING+MB_YESNO)<>IDYES then
+    begin
+    listbox_display.Items.Add('您选择了放弃更改密码！');
+    exit
+    end
+    else
+    begin     //SetLock(uFunction:LongInt;puParam:PLongInt;uParam:LongInt;pszParam:PChar;pszPsd:PChar;uSerial:LongInt;mini:longint):Boolean;
+    retval:=SetLock(functioncode,@puParam,uParam,passw,password,Serial,mini);//调用函数读取序列号
+    if retval then
+       begin
+          ListBox_display.Items.Add('读写密码设置成功！,新密码为：'+passw);
+       end
+    else
+    begin
+    ListBox_display.Items.Add('读写密码设置失败，错误编码：');
+       ListBox_display.Items.Add(IntToStr(LYFGetLastErr()));
+    end
+
+    end

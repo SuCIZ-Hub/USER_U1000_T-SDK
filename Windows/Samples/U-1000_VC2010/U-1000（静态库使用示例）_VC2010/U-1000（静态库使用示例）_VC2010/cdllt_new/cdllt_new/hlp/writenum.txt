@@ -1,0 +1,55 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+写入加密锁函数：BOOL WriteLock(In unsigned long uAddr,
+					  In void *Buffer,
+					  In char *pszPsd,
+					  In unsigned long uSerial,
+					  In unsigned long uMini);
+
+*** 参数说明：
+*** uAddr	：要写入的起始地址，必须为从1开始到1151
+*** Buffer	：要写入的缓冲区指针。
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值，如果pszPsd是管理密码，该值可为任意值。
+***
+*** 返回值：
+*** 该函数的返回值如果为非0则函数成功执行，如果为0，则参考错误号列表。LYFGetLastError()返回错误号。
+
+///////////////////////////////////////////////////////////////////////////////
+
+*********************************************************************
+VC声明及代码示例(详见LOCK.h)
+*********************************************************************
+#define LYFEXP		__declspec(dllimport)
+
+#define In			 	// 输入参数
+#define Out			 	// 输出参数
+
+#define CALLAPI __stdcall
+
+LYFEXP  BOOL CALLAPI WriteLock(In unsigned long uAddr,
+				In void *Buffer,
+				In char *pszPsd,
+				In unsigned long uSerial,
+				In unsigned long uMini);
+	{//算法具体实现请参看程序源码}
+************************************************
+	unsigned long addr;
+	unsigned long data;
+	BOOL ret = FALSE;
+	CString strDisplayInfo;
+	
+	addr=m_addr;
+	data=m_data;
+	ret=WriteLock(addr, &data, (LPTSTR)(LPCTSTR)m_spwd, m_nSerial, m_nMini);
+	if (ret)
+	{
+		strDisplayInfo.Format("写入地址：%d\r\n写入数据：%d\r\n返回结果：%d\r\n写入成功",addr,data,ret);
+	}
+	else
+	{
+		strDisplayInfo.Format("写入失败\r\n错误码：0x%0x",LYFGetLastErr());
+	}
+	m_sWriteRead = strDisplayInfo;

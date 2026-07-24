@@ -1,0 +1,56 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+写入加密锁函数：BOOL WriteLock(In unsigned long uAddr,
+					  In void *Buffer,
+					  In char *pszPsd,
+					  In unsigned long uSerial,
+					  In unsigned long uMini);
+
+*** 参数说明：
+*** uAddr	：要写入的起始地址，必须为从1开始到1151
+*** Buffer	：要写入的缓冲区指针。
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值，如果pszPsd是管理密码，该值可为任意值。
+***
+*** 返回值：
+*** 该函数的返回值如果为非0则函数成功执行，如果为0，则参考错误号列表。
+
+///////////////////////////////////////////////////////////////////////////////
+
+*********************************************************************
+Delphi声明及代码示例(详见LOCK.h)
+*********************************************************************
+Function WriteLock(uAddr:integer;Buffer:Pointer;pszPsd:PChar ;uSerial:longint;uMini:longint):Boolean;stdcall;external 'cdll8.dll'
+	{//算法具体实现请参看程序源码}
+************************************************
+var
+      lockaddress : integer;
+      password : PChar;
+      writedate : PChar;
+      mini:longint;
+      Serial:longint;
+      LockWrite:Boolean;
+      //str:array[0..10] of AnsiChar;
+begin
+
+      listbox_display.Clear;
+      listbox_display.Items.Add('写入数据');
+      lockaddress:=StrToInt(Edit7.Text);//读取输入地址 0-19
+      password:=PChar(Edit_pwd.Text);
+      mini:=StrToInt(Edit_mini.Text);
+      Serial:=StrToInt(Edit_Serial.Text);
+      writedate:=pChar(Edit16.Text);
+      LockWrite:=WriteLock(lockaddress,writedate,password,Serial,mini);//调用WriteLock函数
+      if LockWrite then
+      begin
+      ListBox_display.Items.Add('写入数据成功');
+      ListBox_display.Items.Add('写入地址：'+IntToStr(lockaddress));
+      ListBox_display.Items.Add('写入数据为：'+(writedate));
+      end
+      else
+      begin
+      ListBox_display.Items.Add('数据写入错误！错误编码：');
+      ListBox_display.Items.Add(IntToStr(LYFGetLastErr()));
+      end

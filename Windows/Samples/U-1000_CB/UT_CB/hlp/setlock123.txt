@@ -1,0 +1,121 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+设置次限函数：BOOL SetLock(unsigned long uFunction,
+			   unsigned long *puParam,
+			   unsigned long uParam,
+			   char *pszParam,
+			   char *pszPsd,
+			   unsigned long uSerial,
+			   unsigned long uMini);
+*** 功能号:uFunction = 1 时：设置时钟锁期限，类型为计次
+*** uFun	：= 1
+*** puParam	：要设置期限的次数
+*** uParam	：忽略
+*** pszParam：期限密码
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值；如果pszPsd是管理密码，该值忽略。
+***----------------------------------------------------------------------------
+
+***----------------------------------------------------------------------------
+*** 功能号:uFunction = 2 时：设置时钟锁期限，类型为计时类型，时钟锁可以有效使用时间为特定的分钟数
+*** uFun	：= 2
+*** puParam	：要设置期限的分钟数
+*** uParam	：忽略
+*** pszParam：期限密码
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值；如果pszPsd是管理密码，该值忽略。
+***----------------------------------------------------------------------------
+
+***----------------------------------------------------------------------------
+*** 功能号:uFunction = 3 时：设置时钟锁期限，类型为计时类型，时钟锁可以有效使用至固定的某个时间
+*** uFun	：= 3
+*** puParam	：要设置期限的起始时间
+*** uParam	：要设置期限的结束时间
+*** pszParam：期限密码
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值；如果pszPsd是管理密码，该值忽略。
+
+*********************************************************************
+VC声明及代码示例(详见lock.h)
+*********************************************************************
+#define LYFEXP	__declspec(dllimport)
+
+#define In			 	// 输入参数
+#define Out			 	// 输出参数
+
+#define CALLAPI __stdcall
+
+LYFEXP  BOOL CALLAPI SetLock(In unsigned long uFunction,
+			In Out unsigned long *puParam,
+			In unsigned long uParam,
+			In char *pszParam,
+			In char *pszPsd,
+			In unsigned long uSerial,
+			In unsigned long uMini);
+************************************************
+        CString tempStr,str;
+	CString errcode;
+	char tempchar[60];
+	time_t LimtTime_t, NowTime_t;
+	int retVal;
+
+	memset(tempchar,0,60);
+	BeginWaitCursor();
+	UpdateData();
+	if(m_SetMin<0)
+		m_SetMin=0;
+	unsigned long timeLimit = //(unsigned long)
+		m_SetMin;
+
+	int m_nCounter;
+
+	m_nCounter = getRadio();
+
+	if (m_nCounter == LIMIT_TYPE_COUNT) //类型
+	{
+		retVal = SetLock(m_nCounter, &timeLimit, 0, (LPTSTR)(LPCTSTR)m_termpwd, (LPTSTR)(LPCTSTR)m_strPwd, m_nSerial, m_mini);
+	}
+	else if(m_nCounter == LIMIT_TYPE_LENGTH)
+	{
+		retVal = SetLock(m_nCounter, &timeLimit, 0, (LPTSTR)(LPCTSTR)m_termpwd, (LPTSTR)(LPCTSTR)m_strPwd, m_nSerial, m_mini);
+	}
+	else if(m_nCounter == LIMIT_TYPE_QUANTUM)
+	{
+		CTime LimtTime(m_Date.GetYear(),m_Date.GetMonth(),m_Date.GetDay(),m_Time.GetHour(),m_Time.GetMinute(),m_Time.GetSecond());
+		LimtTime_t = (time_t)LimtTime.GetTime();
+
+		retVal = ReadTime(&NowTime_t, (LPTSTR)(LPCTSTR)m_strPwd, m_nSerial, m_mini);
+		if (retVal)
+		{
+			retVal = SetLock(m_nCounter, (unsigned long *)&NowTime_t, LimtTime_t, (LPTSTR)(LPCTSTR)m_termpwd, (LPTSTR)(LPCTSTR)m_strPwd, m_nSerial, m_mini);
+		}
+	}
+	else
+	{
+		MessageBox("请选定设置期限类型");
+		return;
+	}
+
+	if (retVal == FALSE)
+	{
+		errcode.Format("期限设置错误，错误编码：0x%0x\r\n\r\n",LYFGetLastErr());
+		m_strDisplay = "设置期限\r\n\r\n" + errcode;
+	}else{
+
+		if (m_nCounter == LIMIT_TYPE_COUNT)
+		{
+			m_strDisplay.Format("设置期限\r\n全部期限密码已成功设置\r\n期限为%lu次\r\n\r\n",timeLimit);
+		}else if (m_nCounter == LIMIT_TYPE_QUANTUM)
+		{
+			long t = LimtTime_t - NowTime_t;
+			m_strDisplay.Format("设置期限\r\n全部期限密码已成功设置\r\n期限为%lu分钟\r\n\r\n",((t / 60 + 1) < 0 ) ? 0 :(t / 60 + 1 ) );// 加1的原因是剩余小于60秒内算一分钟
+		}
+		else if (m_nCounter == LIMIT_TYPE_LENGTH)
+		{
+			m_strDisplay.Format("设置期限\r\n全部期限密码已成功设置\r\n期限为%lu分钟\r\n\r\n",timeLimit);
+		}
+	}

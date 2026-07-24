@@ -1,0 +1,2 @@
+用法
+	把libUT8K_JavaDll.so放在java.library.path下即可，由于该库依赖libtdog.so,所以需要在系统路径下找到libtdog.so

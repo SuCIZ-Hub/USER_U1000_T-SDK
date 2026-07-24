@@ -1,0 +1,44 @@
+*********************************************************************
+函数API说明
+*********************************************************************
+读取加密锁函数：BOOL ReadLock(unsigned long uAddr,
+			void *pBuffer,
+			char *pszPsd,
+			unsigned long uSerial,
+			unsigned long uMini);
+*** 功能说明：从时钟锁的存储器中读出数据，该函数读取从指定地址开始的字节数据。
+***
+*** 参数说明：
+*** uAddr	：要读取的起始地址，必须为从1开始到1792
+*** Buffer	：要读取的缓冲区指针。
+*** pszPsd	：管理密码或动态密码，当其值为动态密码时，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值，如果pszPsd是管理密码，该值可为任意值。
+***
+
+*********************************************************************
+PB声明及代码示例
+*********************************************************************
+        Function unsignedlong ReadLock(integer LockAddr,ref unsignedlong data, ref string passw,
+	unsignedlong Serial,unsignedlong mini) Library "cdll8.dll" alias for "ReadLock;Ansi"
+************************************************
+	int addr,ret
+	unsignedlong Serial,mini
+	unsignedlong data
+	string pass
+
+	lb_display.reset()
+	lb_display.additem("读取数值")
+	pass=sle_pass.text
+	Serial=long(sle_Serial.text)
+	mini=long(sle_mini.text)
+	addr=Integer(sle_addr.text)
+
+	ret=ReadLock(addr,data,pass,Serial,mini)
+	if ret<>0 then
+		lb_display.additem("读取成功")
+		lb_display.additem("读取地址："+String(addr))
+		lb_display.additem("读取数值："+String(data))
+	else
+		lb_display.additem(checkerror(ret))
+	end if

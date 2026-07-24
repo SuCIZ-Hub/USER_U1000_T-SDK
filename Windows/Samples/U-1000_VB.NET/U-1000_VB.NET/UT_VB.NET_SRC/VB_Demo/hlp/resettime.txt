@@ -1,0 +1,40 @@
+**********************************************
+函数API说明
+**********************************************
+设置加密锁时间函数：
+BOOL ResetTime(char* pszPsd,
+		unsigned long uSerial,
+		unsigned long uMini);
+
+*** 功能说明：此函数如果成功完成，将把时钟锁的当前时间设置为本机当前时间。只有动态密码才有权限重新设置时间。
+***
+*** 参数说明：
+*** pszPsd	：动态密码，uMini是与之对应的一个值。
+*** uSerial	：时钟锁的序列号，标示一个特定的时钟锁；如果为0，则表示连接到本机的第一个类似时钟锁的设备。
+*** uMini	：动态密码的Mini值。
+***
+*** 返回值：
+*** 该函数的返回值如果为非0则函数成功执行
+
+*********************************************************************
+VB.NET声明及代码示例
+*********************************************************************
+    	Declare Function ResetTime Lib "cdll8.dll" (ByVal password As String, ByVal Serial As Int32, ByVal mini As Int32) As Int32
+        {//算法具体实现请参看程序源码}
+************************************************
+        Dim ret, Serial, mini As Int32
+
+        ListBox1.Items.Clear()
+        ListBox1.Items.Add("重设时间")
+
+        mini = Convert.ToUInt32(textBox_mini.Text)
+        Serial = Convert.ToUInt32(TextBox_Serial.Text)
+
+        ret = ResetTime(textBox_password.Text, Serial, mini)
+        If (ret <> 0) Then
+            ListBox1.Items.Add("重设时间成功")
+        Else
+            ListBox1.Items.Add("重设时间失败,错误码为" + Convert.ToString(ret) + "原因可能是：")
+            Checkerror(ret)
+        End If
+        ListBox1.Items.Add("")2
